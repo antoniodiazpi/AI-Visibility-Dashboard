@@ -345,6 +345,13 @@ form.aivd-actions { margin: 0 0 10px; }
 .aivd-help dt { font-weight: 600; }
 .aivd-help dd { margin: 0 0 8px; color: var(--aivd-muted); }
 
+.aivd-links { margin: 36px 0 0; padding: 4px 0 0; border-top: 1px solid var(--aivd-border); }
+.aivd-links__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 28px; margin: 0; }
+.aivd-links__item { display: flex; flex-direction: column; margin: 0; }
+.aivd-links__item h3 { margin: 0 0 4px; font-size: 14px; }
+.aivd-links__item p { margin: 0 0 10px; }
+.aivd-links__item .aivd-actions { margin: auto 0 0; }
+
 .aivd-rules { margin: 0 0 10px; }
 .aivd-rule { margin: 0; padding: 7px 0; font-size: 12px; border-bottom: 1px solid var(--aivd-border); overflow-wrap: anywhere; }
 .aivd-rule__state { color: var(--aivd-muted); }

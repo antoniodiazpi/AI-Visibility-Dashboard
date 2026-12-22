@@ -14,7 +14,7 @@
 - **Editorial review** in the lists and in both editors, with the evidence for each check. Shortcodes and dynamic blocks are never run.
 - **Repurpose** a post as a vertical video, explainer video, carousel, newsletter or social post, to edit, copy or download as TXT.
 
-Everything runs on your own server: nothing is sent, and no article is changed. It is in **Tools → TrailSEO AI Visibility** and in the Dashboard widget. These are observations about how the content is built, not a visibility score.
+Everything runs on your own server: nothing is sent, and no article is changed. It is in its own panel, **TrailSEO AI** in the WordPress menu, and in the Dashboard widget. These are observations about how the content is built, not a visibility score.
 
 ## With a Mencoro account (optional)
 

@@ -16,17 +16,21 @@ La opción «Quién ve el widget» está ahora en Ajustes → Visibilidad en IA 
 
 ## Empezar sin cuenta
 
-1. En el Escritorio, o en Herramientas → TrailSEO AI Visibility, pulsa **Analizar mis contenidos**.
+1. En el Escritorio, o en **TrailSEO AI** en el menú lateral, pulsa **Analizar mis contenidos**.
 2. Mira los tres contenidos de la semana. Puedes editar, preparar un guion, aplazar 7 días o marcar como revisado.
 3. En **Oportunidades** tienes la lista completa, con filtros por tipo, oportunidad y estado.
 4. En **Reutilizar** eliges formato, público, objetivo y tono, editas el texto y lo copias o lo descargas.
 
 En Ajustes → General eliges qué tipos de contenido se analizan y si se muestra la columna «Revisión editorial».
 
+## El panel
+
+**TrailSEO AI** tiene su propia entrada en el menú lateral, con Resumen, Oportunidades, Reutilizar, Ayuda y Ajustes. En Resumen y en Ayuda hay enlaces a TrailSEO, Mencoro y Vuela AI. Son enlaces normales: no cargan nada ni llevan códigos de seguimiento.
+
 ## Conexión opcional
 
 - **Mencoro:** Ajustes → Visibilidad en IA → Mencoro. Pega la clave, guarda y elige el proyecto. Detalles en [Primeros pasos](primeros-pasos.md).
-- **Vuela AI:** es un complemento aparte (`trailseo-ai-visibility-vuela-1.0.0.zip`), porque añade un enlace de afiliación y WordPress.org no admite seguir referidos desde el panel. Instálalo y actívalo en Ajustes → Integraciones. Sin él, los guiones funcionan igual.
+- **Vuela AI:** es un complemento aparte (`trailseo-ai-visibility-vuela-1.0.0.zip`), porque añade un enlace de afiliación y WordPress.org no admite seguir referidos desde el panel. Instálalo y actívalo en Ajustes → Integraciones: el enlace del panel pasa a ser el de afiliación, con su aviso, y aparece también debajo de los guiones. Sin él, los guiones funcionan igual.
 
 ## Permisos
 

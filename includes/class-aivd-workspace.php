@@ -1,6 +1,6 @@
 <?php
 /**
- * Work screen: Tools → TrailSEO AI Visibility.
+ * The plugin's own panel, with its entry in the admin menu.
  *
  * @package AIVisibilityDashboard
  */
@@ -23,6 +23,7 @@ class AIVD_Workspace {
 	 */
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
+		add_filter( 'submenu_file', array( __CLASS__, 'current_submenu' ), 10, 2 );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_action( 'admin_post_aivd_scan', array( __CLASS__, 'handle_scan' ) );
 		add_action( 'admin_post_aivd_decide', array( __CLASS__, 'handle_decide' ) );
@@ -31,16 +32,78 @@ class AIVD_Workspace {
 	}
 
 	/**
-	 * Registers the screen.
+	 * Registers the panel, with one entry per tab and another for the settings.
+	 *
+	 * The tabs are plain links to the same screen, so WordPress has only one
+	 * page to protect. The settings stay under Settings, at their usual address.
 	 */
 	public static function menu() {
-		add_management_page(
+		$capability = AIVD_Settings::widget_capability();
+		add_menu_page(
 			'TrailSEO AI Visibility',
-			'TrailSEO AI Visibility',
-			AIVD_Settings::widget_capability(),
+			'TrailSEO AI',
+			$capability,
 			self::PAGE,
-			array( __CLASS__, 'render' )
+			array( __CLASS__, 'render' ),
+			'dashicons-visibility',
+			58
 		);
+		foreach ( self::tabs() as $id => $label ) {
+			if ( 'overview' === $id ) {
+				add_submenu_page( self::PAGE, 'TrailSEO AI Visibility', $label, $capability, self::PAGE, array( __CLASS__, 'render' ) );
+			} else {
+				add_submenu_page( self::PAGE, $label, $label, $capability, self::submenu_slug( $id ) );
+			}
+		}
+		add_submenu_page( self::PAGE, __( 'Settings', 'trailseo-ai-visibility' ), __( 'Settings', 'trailseo-ai-visibility' ), 'manage_options', 'options-general.php?page=ai-visibility-dashboard' );
+	}
+
+	/**
+	 * Tabs of the panel.
+	 *
+	 * @return string[] Names by identifier.
+	 */
+	private static function tabs() {
+		return array(
+			'overview'      => __( 'Overview', 'trailseo-ai-visibility' ),
+			'opportunities' => __( 'Opportunities', 'trailseo-ai-visibility' ),
+			'repurpose'     => __( 'Repurpose', 'trailseo-ai-visibility' ),
+			'help'          => __( 'Help', 'trailseo-ai-visibility' ),
+		);
+	}
+
+	/**
+	 * Tab asked for, or the overview.
+	 *
+	 * @return string
+	 */
+	private static function current_tab() {
+		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'overview'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Chooses what to show.
+		return isset( self::tabs()[ $tab ] ) ? $tab : 'overview';
+	}
+
+	/**
+	 * What WordPress prints as the link of a tab in the menu.
+	 *
+	 * @param string $tab Tab.
+	 * @return string
+	 */
+	private static function submenu_slug( $tab ) {
+		return 'admin.php?page=' . self::PAGE . '&tab=' . $tab;
+	}
+
+	/**
+	 * Marks the open tab in the menu.
+	 *
+	 * @param string|null $submenu_file Current entry.
+	 * @param string      $parent_file  Current menu.
+	 * @return string|null
+	 */
+	public static function current_submenu( $submenu_file, $parent_file ) {
+		if ( self::PAGE !== $parent_file || 'overview' === self::current_tab() ) {
+			return $submenu_file;
+		}
+		return self::submenu_slug( self::current_tab() );
 	}
 
 	/**
@@ -49,7 +112,7 @@ class AIVD_Workspace {
 	 * @param string $hook Current admin page.
 	 */
 	public static function assets( $hook ) {
-		if ( 'tools_page_' . self::PAGE === $hook ) {
+		if ( 'toplevel_page_' . self::PAGE === $hook ) {
 			wp_enqueue_style( 'aivd-admin', AIVD_URL . 'assets/admin.css', array(), AIVD_VERSION );
 			self::enqueue_script();
 		}
@@ -90,7 +153,7 @@ class AIVD_Workspace {
 				),
 				$args
 			),
-			admin_url( 'tools.php' )
+			admin_url( 'admin.php' )
 		);
 	}
 
@@ -252,14 +315,8 @@ class AIVD_Workspace {
 		if ( ! AIVD_Radar::can_use() ) {
 			return;
 		}
-		$tabs = array(
-			'overview'      => __( 'Overview', 'trailseo-ai-visibility' ),
-			'opportunities' => __( 'Opportunities', 'trailseo-ai-visibility' ),
-			'repurpose'     => __( 'Repurpose', 'trailseo-ai-visibility' ),
-			'help'          => __( 'Help', 'trailseo-ai-visibility' ),
-		);
-		$tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'overview'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Chooses what to show.
-		$tab  = isset( $tabs[ $tab ] ) ? $tab : 'overview';
+		$tabs = self::tabs();
+		$tab  = self::current_tab();
 
 		echo '<div class="wrap aivd aivd-work"><h1>TrailSEO AI Visibility</h1>';
 		echo '<nav class="nav-tab-wrapper" aria-label="' . esc_attr__( 'Sections', 'trailseo-ai-visibility' ) . '">';
@@ -288,10 +345,12 @@ class AIVD_Workspace {
 				break;
 			case 'help':
 				AIVD_Help::render();
+				AIVD_Links::render();
 				break;
 			default:
 				AIVD_Radar::process_pending();
 				self::render_overview();
+				AIVD_Links::render();
 		}
 		echo '</div>';
 	}

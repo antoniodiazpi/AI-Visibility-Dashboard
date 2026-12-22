@@ -302,12 +302,55 @@ class Test_AIVD_Local_Mode extends AIVD_Local_Test_Case {
 		$this->assertStringContainsString( '3 points for structure', $this->screen( 'help' ) );
 	}
 
+	public function test_panel_has_its_own_menu_and_settings_keep_theirs() {
+		global $menu, $submenu;
+		$menu    = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Clean menu for the test.
+		$submenu = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Same.
+		AIVD_Workspace::menu();
+		AIVD_Admin::menu();
+		$this->assertSame( array( 'trailseo-ai-visibility' ), array_values( wp_list_pluck( $menu, 2 ) ) );
+		$base = 'admin.php?page=trailseo-ai-visibility&tab=';
+		$this->assertSame(
+			array( 'trailseo-ai-visibility', $base . 'opportunities', $base . 'repurpose', $base . 'help', 'options-general.php?page=ai-visibility-dashboard' ),
+			array_values( wp_list_pluck( $submenu['trailseo-ai-visibility'], 2 ) )
+		);
+		$this->assertContains( 'ai-visibility-dashboard', wp_list_pluck( $submenu['options-general.php'], 2 ) );
+
+		$_GET['tab'] = 'help';
+		$this->assertSame( $base . 'help', AIVD_Workspace::current_submenu( null, 'trailseo-ai-visibility' ) );
+		$this->assertSame( 'x', AIVD_Workspace::current_submenu( 'x', 'edit.php' ) );
+		unset( $_GET['tab'] );
+	}
+
+	public function test_links_are_plain_until_an_integration_is_on() {
+		foreach ( array( 'overview', 'help' ) as $tab ) {
+			$html = $this->screen( $tab );
+			foreach ( array( 'https://trailseo.com/', 'https://mencoro.com/', 'https://vuela.ai/' ) as $url ) {
+				$this->assertStringContainsString( 'href="' . $url . '"', $html );
+			}
+			$this->assertStringNotContainsString( 'sponsored', $html );
+			$this->assertStringContainsString( 'Connect Mencoro', $html );
+		}
+		$this->assertStringNotContainsString( 'https://trailseo.com/', $this->screen( 'opportunities' ) );
+
+		require_once dirname( __DIR__ ) . '/addons/trailseo-ai-visibility-vuela/trailseo-ai-visibility-vuela.php';
+		add_filter( 'aivd_integrations', 'aivd_vuela_register' );
+		$this->assertStringNotContainsString( 'codigoia.com', $this->screen( 'help' ), 'Off by default.' );
+		AIVD_Integrations::save( array( 'vuela' ) );
+		$html = $this->screen( 'help' );
+		$this->assertStringNotContainsString( 'https://vuela.ai/', $html );
+		$this->assertStringContainsString( 'href="https://codigoia.com/a/vuelaai" target="_blank" rel="sponsored', $html );
+		$this->assertLessThan( strpos( $html, 'https://codigoia.com' ), strpos( $html, 'may receive a commission' ), 'Disclosed before the link.' );
+		remove_filter( 'aivd_integrations', 'aivd_vuela_register' );
+		$this->assertSame( 0, $this->count_requests() );
+	}
+
 	public function test_script_and_style_only_load_where_needed() {
 		foreach ( array( 'edit.php', 'plugins.php', 'index.php' ) as $hook ) {
 			AIVD_Workspace::assets( $hook );
 			$this->assertFalse( wp_script_is( 'aivd-admin', 'enqueued' ), $hook );
 		}
-		AIVD_Workspace::assets( 'tools_page_trailseo-ai-visibility' );
+		AIVD_Workspace::assets( 'toplevel_page_trailseo-ai-visibility' );
 		$this->assertTrue( wp_script_is( 'aivd-admin', 'enqueued' ) );
 		wp_dequeue_script( 'aivd-admin' );
 		wp_dequeue_style( 'aivd-admin' );

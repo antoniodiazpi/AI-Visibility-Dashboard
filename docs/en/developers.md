@@ -87,7 +87,8 @@ Saving the settings bumps `aivd_cache_version` (project list) and deletes every 
 | `AIVD_Install` | Two tables per site, created on first use; idempotent. |
 | `AIVD_Repurpose` | Five text formats from the material of the post. |
 | `AIVD_Integrations` | Links contributed by add-ons; off by default, always with a disclosure. |
-| `AIVD_Workspace`, `AIVD_Help`, `AIVD_Editor` | Tools screen, help, column and box. |
+| `AIVD_Links` | Links to TrailSEO, Mencoro and Vuela AI in the panel; an integration that is on replaces the one with its identifier. |
+| `AIVD_Workspace`, `AIVD_Help`, `AIVD_Editor` | Panel with its own menu, help, column and box. |
 
 `aivd_radar.sort_key` holds the whole order as text (`99-points`, `9-formats`, date, ID), so the first three results come from one index. Filters: `aivd_batch_seconds` (1–20, default 5) and `aivd_integrations`. The Vuela AI add-on lives in `addons/` and ships apart.
 

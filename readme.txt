@@ -74,7 +74,7 @@ The plugin does not contact any other service and collects no usage data.
 == Installation ==
 
 1. Install the plugin from Plugins → Add New, or upload the zip, and activate it.
-2. On the Dashboard or in Tools → TrailSEO AI Visibility, click "Analyse my content".
+2. On the Dashboard or in TrailSEO AI, in the admin menu, click "Analyse my content".
 3. Optional: in Settings → AI Visibility → Mencoro, paste a Mencoro API key (the "read" capability is enough), save, and choose your project.
 
 == Frequently Asked Questions ==
@@ -129,7 +129,8 @@ Use the `aivd_cache_ttl` filter, in seconds.
 
 = 2.0.0 =
 * New: works without an account. Local analysis of your published content with up to three posts to review each week, their reasons and actions.
-* New: Tools → TrailSEO AI Visibility, with Overview, Opportunities, Repurpose and Help.
+* New: its own panel in the admin menu, TrailSEO AI, with Overview, Opportunities, Repurpose and Help.
+* New: links to TrailSEO, Mencoro and Vuela AI in Overview and Help. They are plain links: nothing is loaded from those sites and there are no referral codes.
 * New: "Editorial review" column in the lists and box in the block and classic editors.
 * New: turn a post into five editable formats, to copy or download as TXT.
 * New: settings split into General, Mencoro and Integrations, each saved on its own. "Who sees the widget" is now in General.

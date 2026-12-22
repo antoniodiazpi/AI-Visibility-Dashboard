@@ -35,6 +35,7 @@ require_once AIVD_DIR . 'includes/class-aivd-audit.php';
 require_once AIVD_DIR . 'includes/class-aivd-radar.php';
 require_once AIVD_DIR . 'includes/class-aivd-repurpose.php';
 require_once AIVD_DIR . 'includes/class-aivd-integrations.php';
+require_once AIVD_DIR . 'includes/class-aivd-links.php';
 require_once AIVD_DIR . 'includes/class-aivd-help.php';
 require_once AIVD_DIR . 'includes/class-aivd-workspace.php';
 require_once AIVD_DIR . 'includes/class-aivd-editor.php';

@@ -10,7 +10,7 @@
 - **Revisión editorial** en los listados y en los dos editores, con la evidencia de cada comprobación. Nunca ejecuta shortcodes ni bloques dinámicos.
 - **Reutilizar** una entrada como vídeo vertical, vídeo explicativo, carrusel, newsletter o publicación social, para editar, copiar o descargar en TXT.
 
-Todo se hace en tu propio servidor: no se envía nada ni se cambia ningún artículo. Está en **Herramientas → TrailSEO AI Visibility** y en el widget del Escritorio. Son observaciones sobre cómo está construido el contenido, no una nota de visibilidad. Empieza por la [guía de la 2.0](docs/es/guia-2.0.md).
+Todo se hace en tu propio servidor: no se envía nada ni se cambia ningún artículo. Está en su propio panel, **TrailSEO AI** en el menú de WordPress, y en el widget del Escritorio. Son observaciones sobre cómo está construido el contenido, no una nota de visibilidad. Empieza por la [guía de la 2.0](docs/es/guia-2.0.md).
 
 ## Con una cuenta de Mencoro (opcional)
 

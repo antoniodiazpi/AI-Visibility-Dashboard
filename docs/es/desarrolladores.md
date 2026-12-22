@@ -87,7 +87,8 @@ Guardar los ajustes sube `aivd_cache_version` (lista de proyectos) y borra todos
 | `AIVD_Install` | Dos tablas por sitio, creadas al usarlas por primera vez; idempotente. |
 | `AIVD_Repurpose` | Cinco formatos de texto con el material de la entrada. |
 | `AIVD_Integrations` | Enlaces que aportan complementos; apagados de inicio y siempre con aviso. |
-| `AIVD_Workspace`, `AIVD_Help`, `AIVD_Editor` | Pantalla de Herramientas, ayuda, columna y caja. |
+| `AIVD_Links` | Enlaces a TrailSEO, Mencoro y Vuela AI en el panel; una integración activada sustituye al que tenga su mismo identificador. |
+| `AIVD_Workspace`, `AIVD_Help`, `AIVD_Editor` | Panel con menú propio, ayuda, columna y caja. |
 
 `aivd_radar.sort_key` guarda el orden completo como texto (`99-puntos`, `9-formatos`, fecha, ID), así que los tres primeros resultados salen de un índice. Filtros: `aivd_batch_seconds` (1–20, por defecto 5) y `aivd_integrations`. El complemento de Vuela AI está en `addons/` y se distribuye aparte.
 
