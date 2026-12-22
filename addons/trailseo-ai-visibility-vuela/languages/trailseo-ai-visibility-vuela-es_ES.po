@@ -45,5 +45,5 @@ msgid "Open Vuela AI"
 msgstr "Abrir Vuela AI"
 
 #: trailseo-ai-visibility-vuela.php:45
-msgid "Vuela AI is an external service. Copy the text here and paste it there: nothing is sent automatically. Using it may have a cost, and TrailSEO may receive a commission if you sign up through this link."
-msgstr "Vuela AI es un servicio externo. Copia el texto aquí y pégalo allí: no se envía nada automáticamente. Usarlo puede tener un coste y TrailSEO puede recibir una comisión si te registras con este enlace."
+msgid "Vuela AI is an external service. Copy the text here and paste it there: nothing is sent automatically. Using it may have a cost, and TrailSEO may receive a commission if you sign up through this link, which goes through codigoia.com."
+msgstr "Vuela AI es un servicio externo. Copia el texto aquí y pégalo allí: no se envía nada automáticamente. Usarlo puede tener un coste y TrailSEO puede recibir una comisión si te registras con este enlace, que pasa por codigoia.com."

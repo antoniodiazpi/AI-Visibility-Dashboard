@@ -241,17 +241,17 @@ class Test_AIVD_Local_Mode extends AIVD_Local_Test_Case {
 
 		require_once dirname( __DIR__ ) . '/addons/trailseo-ai-visibility-vuela/trailseo-ai-visibility-vuela.php';
 		add_filter( 'aivd_integrations', 'aivd_vuela_register' );
-		$this->assertStringNotContainsString( 'vuela.ai', $this->screen( 'repurpose', $args ), 'Off by default.' );
+		$this->assertStringNotContainsString( 'codigoia.com', $this->screen( 'repurpose', $args ), 'Off by default.' );
 
 		AIVD_Integrations::save( array( 'vuela', 'inventada' ) );
 		$this->assertSame( array( 'vuela' ), get_option( AIVD_Integrations::OPTION ) );
 		$html = $this->screen( 'repurpose', $args );
 		preg_match( '/<a class="button" href="([^"]+)"[^>]*rel="([^"]+)"/', $html, $m );
-		$this->assertSame( 'https://vuela.ai/?aff=b4eh8q0z7i', $m[1] );
+		$this->assertSame( 'https://codigoia.com/a/vuelaai', $m[1] );
 		$this->assertSame( 'sponsored nofollow noopener noreferrer', $m[2] );
-		$this->assertLessThan( strpos( $html, 'https://vuela.ai' ), strpos( $html, 'may receive a commission' ), 'Disclosed before the link.' );
+		$this->assertLessThan( strpos( $html, 'https://codigoia.com' ), strpos( $html, 'may receive a commission' ), 'Disclosed before the link.' );
 		$this->assertStringContainsString( 'value="aivd_download"', $html );
-		$this->assertStringNotContainsString( 'vuela.ai', $this->screen( 'repurpose', $args + array( 'format' => 'newsletter' ) ) );
+		$this->assertStringNotContainsString( 'codigoia.com', $this->screen( 'repurpose', $args + array( 'format' => 'newsletter' ) ) );
 		$this->assertSame( 0, $this->count_requests() );
 		remove_filter( 'aivd_integrations', 'aivd_vuela_register' );
 	}

@@ -40,9 +40,9 @@ function aivd_vuela_register( $integrations ) {
 	$integrations['vuela'] = array(
 		'label'       => 'Vuela AI',
 		'description' => __( 'Show the “Open Vuela AI” link after the video and carousel scripts', 'trailseo-ai-visibility-vuela' ),
-		'url'         => 'https://vuela.ai/?aff=b4eh8q0z7i',
+		'url'         => 'https://codigoia.com/a/vuelaai',
 		'button'      => __( 'Open Vuela AI', 'trailseo-ai-visibility-vuela' ),
-		'disclosure'  => __( 'Vuela AI is an external service. Copy the text here and paste it there: nothing is sent automatically. Using it may have a cost, and TrailSEO may receive a commission if you sign up through this link.', 'trailseo-ai-visibility-vuela' ),
+		'disclosure'  => __( 'Vuela AI is an external service. Copy the text here and paste it there: nothing is sent automatically. Using it may have a cost, and TrailSEO may receive a commission if you sign up through this link, which goes through codigoia.com.', 'trailseo-ai-visibility-vuela' ),
 		'formats'     => array( 'vertical', 'explainer', 'carousel' ),
 	);
 	return $integrations;
