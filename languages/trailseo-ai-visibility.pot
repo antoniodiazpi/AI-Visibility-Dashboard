@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T16:21:18+00:00\n"
+"POT-Creation-Date: 2026-12-22T16:40:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: trailseo-ai-visibility\n"
@@ -844,40 +844,69 @@ msgstr ""
 msgid "Five or more images hosted on your site. It never lowers the result, and does not assume that you own the rights."
 msgstr ""
 
-#: includes/class-aivd-integrations.php:100
-#: includes/class-aivd-links.php:75
+#: includes/class-aivd-integrations.php:110
+#: includes/class-aivd-links.php:89
+#: includes/class-aivd-links.php:114
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: includes/class-aivd-links.php:28
+#: includes/class-aivd-links.php:34
 msgid "The team behind this plugin. If you would rather have help, they work on the visibility of WordPress sites in Google and in AI answers."
 msgstr ""
 
-#: includes/class-aivd-links.php:30
+#: includes/class-aivd-links.php:36
 msgid "Request a proposal"
 msgstr ""
 
-#: includes/class-aivd-links.php:35
+#: includes/class-aivd-links.php:41
 msgid "Follows how ChatGPT, Claude, Perplexity and Google AI mention your brand. Connect it and its figures appear on your Dashboard."
 msgstr ""
 
-#: includes/class-aivd-links.php:37
+#: includes/class-aivd-links.php:43
 msgid "Visit Mencoro"
 msgstr ""
 
-#: includes/class-aivd-links.php:42
-msgid "Creates videos, images and voice-overs with AI. Prepare a script in Repurpose, copy it and paste it there."
+#: includes/class-aivd-links.php:48
+msgid "Creates videos, images and voice-overs with AI. The guide shows how to go from an article to a finished video."
 msgstr ""
 
-#: includes/class-aivd-links.php:44
-msgid "Visit Vuela AI"
+#: includes/class-aivd-links.php:50
+msgid "See how it is done"
 msgstr ""
 
-#: includes/class-aivd-links.php:63
+#: includes/class-aivd-links.php:71
+msgid "Guide in Spanish on trailseo.com. It has affiliate links: TrailSEO may receive a commission."
+msgstr ""
+
+#: includes/class-aivd-links.php:83
+msgid "Next step: turn it into a video"
+msgstr ""
+
+#: includes/class-aivd-links.php:84
+msgid "Fill in the parts in square brackets and write your closing line."
+msgstr ""
+
+#: includes/class-aivd-links.php:85
+msgid "Copy the voice-over, without the instructions or the shots."
+msgstr ""
+
+#: includes/class-aivd-links.php:86
+msgid "Copy only the voice-over"
+msgstr ""
+
+#: includes/class-aivd-links.php:87
+msgid "Record it yourself, or paste it into a video tool such as Vuela AI."
+msgstr ""
+
+#: includes/class-aivd-links.php:89
+msgid "See how it is done, step by step"
+msgstr ""
+
+#: includes/class-aivd-links.php:102
 msgid "If you want to go further"
 msgstr ""
 
-#: includes/class-aivd-links.php:72
+#: includes/class-aivd-links.php:111
 #: includes/class-aivd-widget.php:257
 msgid "Connect Mencoro"
 msgstr ""
@@ -902,291 +931,286 @@ msgstr ""
 msgid "Social post"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:79
+#: includes/class-aivd-repurpose.php:78
+msgid "Voice"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:88
 msgid "Explain the topic"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:80
+#: includes/class-aivd-repurpose.php:89
 msgid "Bring readers to the full article"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:81
+#: includes/class-aivd-repurpose.php:90
 msgid "Show experience"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:82
+#: includes/class-aivd-repurpose.php:91
 msgid "Encourage readers to contact or subscribe"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:93
+#: includes/class-aivd-repurpose.php:102
 msgid "Friendly"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:94
+#: includes/class-aivd-repurpose.php:103
 #: includes/class-aivd-widget.php:530
 msgid "Neutral"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:95
+#: includes/class-aivd-repurpose.php:104
 msgid "Technical"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:115
+#: includes/class-aivd-repurpose.php:124
 msgid "Outline"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:174
+#: includes/class-aivd-repurpose.php:183
 msgid "(no title)"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:239
+#: includes/class-aivd-repurpose.php:248
 msgid "the article has no more sections: add an idea or remove this part"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:242
+#: includes/class-aivd-repurpose.php:251
 msgid "explain this section in one sentence"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:260
+#: includes/class-aivd-repurpose.php:269
 msgid "one sentence that presents the topic"
 msgstr ""
 
 #. translators: %s: title of the post.
-#: includes/class-aivd-repurpose.php:271
+#: includes/class-aivd-repurpose.php:280
 #, php-format
 msgid "Sum up the main idea of “%s” in one sentence."
 msgstr ""
 
 #. translators: %s: title of the post.
-#: includes/class-aivd-repurpose.php:273
+#: includes/class-aivd-repurpose.php:282
 #, php-format
 msgid "Invite people to read “%s” in full on your site."
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:274
+#: includes/class-aivd-repurpose.php:283
 msgid "a real experience or case of yours on this topic"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:275
+#: includes/class-aivd-repurpose.php:284
 msgid "the specific action and how to take it: contact, subscription…"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:288
+#: includes/class-aivd-repurpose.php:297
 msgid "Length: 30 s. Vertical, 9:16. About 75 words of voice-over in total."
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:290
+#: includes/class-aivd-repurpose.php:299
 msgid "Opening"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:291
-#: includes/class-aivd-repurpose.php:298
-#: includes/class-aivd-repurpose.php:321
-#: includes/class-aivd-repurpose.php:331
+#: includes/class-aivd-repurpose.php:300
+#: includes/class-aivd-repurpose.php:307
+#: includes/class-aivd-repurpose.php:330
+#: includes/class-aivd-repurpose.php:340
 msgid "On-screen text"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:292
-#: includes/class-aivd-repurpose.php:299
-#: includes/class-aivd-repurpose.php:304
-#: includes/class-aivd-repurpose.php:324
-#: includes/class-aivd-repurpose.php:332
-#: includes/class-aivd-repurpose.php:338
-msgid "Voice"
-msgstr ""
-
 #. translators: %d: number.
-#: includes/class-aivd-repurpose.php:297
+#: includes/class-aivd-repurpose.php:306
 #, php-format
 msgid "Demonstration %d"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:300
-#: includes/class-aivd-repurpose.php:333
+#: includes/class-aivd-repurpose.php:309
+#: includes/class-aivd-repurpose.php:342
 msgid "Shot"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:303
-#: includes/class-aivd-repurpose.php:337
-#: includes/class-aivd-repurpose.php:362
-#: includes/class-aivd-repurpose.php:391
-#: includes/class-aivd-repurpose.php:407
+#: includes/class-aivd-repurpose.php:312
+#: includes/class-aivd-repurpose.php:346
+#: includes/class-aivd-repurpose.php:371
+#: includes/class-aivd-repurpose.php:400
+#: includes/class-aivd-repurpose.php:416
 msgid "Closing"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:318
+#: includes/class-aivd-repurpose.php:327
 msgid "Length: about 90 s. Horizontal, 16:9."
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:320
+#: includes/class-aivd-repurpose.php:329
 msgid "Question"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:323
+#: includes/class-aivd-repurpose.php:332
 msgid "Context"
 msgstr ""
 
 #. translators: %d: number.
-#: includes/class-aivd-repurpose.php:330
+#: includes/class-aivd-repurpose.php:339
 #, php-format
 msgid "Point %d"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:349
+#: includes/class-aivd-repurpose.php:358
 msgid "Cover"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:350
-#: includes/class-aivd-repurpose.php:357
+#: includes/class-aivd-repurpose.php:359
+#: includes/class-aivd-repurpose.php:366
 #: includes/class-aivd-workspace.php:602
 msgid "Title"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:351
+#: includes/class-aivd-repurpose.php:360
 msgid "Subtitle"
 msgstr ""
 
 #. translators: %d: number.
-#: includes/class-aivd-repurpose.php:356
+#: includes/class-aivd-repurpose.php:365
 #, php-format
 msgid "Idea %d"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:358
-#: includes/class-aivd-repurpose.php:363
+#: includes/class-aivd-repurpose.php:367
+#: includes/class-aivd-repurpose.php:372
 msgid "Text"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:359
+#: includes/class-aivd-repurpose.php:368
 msgid "Image"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:375
+#: includes/class-aivd-repurpose.php:384
 msgid "Subject, option A"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:376
+#: includes/class-aivd-repurpose.php:385
 msgid "Subject, option B"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:377
+#: includes/class-aivd-repurpose.php:386
 msgid "Preview text"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:379
+#: includes/class-aivd-repurpose.php:388
 msgid "Greeting"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:379
+#: includes/class-aivd-repurpose.php:388
 msgid "your usual greeting"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:392
-#: includes/class-aivd-repurpose.php:409
+#: includes/class-aivd-repurpose.php:401
+#: includes/class-aivd-repurpose.php:418
 msgid "Link"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:408
+#: includes/class-aivd-repurpose.php:417
 msgid "Question for the comments"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:408
+#: includes/class-aivd-repurpose.php:417
 msgid "a question your readers can answer from experience"
 msgstr ""
 
 #. translators: %s: alternative text of an image.
-#: includes/class-aivd-repurpose.php:422
+#: includes/class-aivd-repurpose.php:431
 #, php-format
 msgid "image from the article: “%s”"
 msgstr ""
 
 #. translators: %d: position of the image in the article.
-#: includes/class-aivd-repurpose.php:426
+#: includes/class-aivd-repurpose.php:435
 #, php-format
 msgid "image %d of the article (it has no alternative text)"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:428
+#: includes/class-aivd-repurpose.php:437
 msgid "your own image that shows this"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:441
+#: includes/class-aivd-repurpose.php:450
 msgid "Instructions for an assistant"
 msgstr ""
 
 #. translators: %s: format, e.g. "Newsletter".
-#: includes/class-aivd-repurpose.php:443
+#: includes/class-aivd-repurpose.php:452
 #, php-format
 msgid "Turn the outline above into this format: %s."
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:444
+#: includes/class-aivd-repurpose.php:453
 #: includes/class-aivd-workspace.php:726
 msgid "Audience"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:444
+#: includes/class-aivd-repurpose.php:453
 msgid "who it is for"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:445
+#: includes/class-aivd-repurpose.php:454
 #: includes/class-aivd-workspace.php:727
 msgid "Goal"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:446
+#: includes/class-aivd-repurpose.php:455
 #: includes/class-aivd-workspace.php:728
 msgid "Tone"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:447
+#: includes/class-aivd-repurpose.php:456
 msgid "Use only the information in the outline. Do not add figures, quotes, sources or results."
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:448
+#: includes/class-aivd-repurpose.php:457
 msgid "Keep the order and the length of each part."
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:449
+#: includes/class-aivd-repurpose.php:458
 msgid "Leave the parts in square brackets as they are: a person will fill them in."
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:450
+#: includes/class-aivd-repurpose.php:459
 msgid "Write in the language of the article."
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:460
+#: includes/class-aivd-repurpose.php:469
 msgid "Facts to check"
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:475
+#: includes/class-aivd-repurpose.php:484
 msgid "No sentences with figures were found. Check the claims anyway."
 msgstr ""
 
 #. translators: %d: number of sentences.
-#: includes/class-aivd-repurpose.php:478
+#: includes/class-aivd-repurpose.php:487
 #, php-format
 msgid "There are %d more sentences with figures in the article."
 msgstr ""
 
 #. translators: %s: date.
-#: includes/class-aivd-repurpose.php:482
+#: includes/class-aivd-repurpose.php:491
 #, php-format
 msgid "The article was last modified on %s: check that it is still current."
 msgstr ""
 
-#: includes/class-aivd-repurpose.php:486
+#: includes/class-aivd-repurpose.php:495
 msgid "Check that you have the rights to reuse the images in this format."
 msgstr ""
 
 #. translators: %s: names of blocks or shortcodes.
-#: includes/class-aivd-repurpose.php:490
+#: includes/class-aivd-repurpose.php:499
 #, php-format
 msgid "Part of the article only exists once rendered and is not included here: %s."
 msgstr ""
 
 #. translators: %s: what is missing. Keep the square brackets.
-#: includes/class-aivd-repurpose.php:524
+#: includes/class-aivd-repurpose.php:533
 #, php-format
 msgid "[TO FILL IN: %s]"
 msgstr ""
@@ -1789,18 +1813,18 @@ msgstr ""
 msgid "Download TXT"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:749
+#: includes/class-aivd-workspace.php:750
 msgid "Choose a published post to turn it into a script, a carousel, a newsletter or a social post, using its own headings and sentences."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:751
+#: includes/class-aivd-workspace.php:752
 msgid "Search by title"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:751
+#: includes/class-aivd-workspace.php:752
 msgid "Search"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:779
+#: includes/class-aivd-workspace.php:780
 msgid "No public content that you can edit was found."
 msgstr ""

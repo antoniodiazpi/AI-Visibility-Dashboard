@@ -78,6 +78,16 @@ class AIVD_Integrations {
 	}
 
 	/**
+	 * Whether an integration is both on and provided by an active add-on.
+	 *
+	 * @param string $id Identifier.
+	 * @return bool
+	 */
+	public static function is_offered( $id ) {
+		return self::is_enabled( $id ) && isset( self::available()[ $id ] );
+	}
+
+	/**
 	 * Stores which integrations are on.
 	 *
 	 * @param string[] $ids Identifiers; the ones not on offer are ignored.

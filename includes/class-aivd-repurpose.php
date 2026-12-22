@@ -70,6 +70,15 @@ class AIVD_Repurpose {
 	}
 
 	/**
+	 * Label of the lines that are read aloud in the video scripts.
+	 *
+	 * @return string
+	 */
+	public static function voice_label() {
+		return __( 'Voice', 'trailseo-ai-visibility' );
+	}
+
+	/**
 	 * Goals on offer.
 	 *
 	 * @return array
@@ -289,19 +298,19 @@ class AIVD_Repurpose {
 			'',
 			'0–3 s · ' . __( 'Opening', 'trailseo-ai-visibility' ),
 			self::field( __( 'On-screen text', 'trailseo-ai-visibility' ), self::shorten( $this->title, 12 ) ),
-			self::field( __( 'Voice', 'trailseo-ai-visibility' ), self::shorten( $this->opening(), 14 ) ),
+			self::field( self::voice_label(), self::shorten( $this->opening(), 14 ) ),
 		);
 		foreach ( $this->ideas( 3 ) as $i => $idea ) {
 			$lines[] = '';
 			/* translators: %d: number. */
 			$lines[] = $times[ $i ] . ' · ' . sprintf( __( 'Demonstration %d', 'trailseo-ai-visibility' ), $i + 1 );
 			$lines[] = self::field( __( 'On-screen text', 'trailseo-ai-visibility' ), self::shorten( $idea[0], 10 ) );
-			$lines[] = self::field( __( 'Voice', 'trailseo-ai-visibility' ), self::shorten( $idea[1], 22 ) );
+			$lines[] = self::field( self::voice_label(), self::shorten( $idea[1], 22 ) );
 			$lines[] = self::field( __( 'Shot', 'trailseo-ai-visibility' ), $this->shot( $i ) );
 		}
 		$lines[] = '';
 		$lines[] = '25–30 s · ' . __( 'Closing', 'trailseo-ai-visibility' );
-		$lines[] = self::field( __( 'Voice', 'trailseo-ai-visibility' ), $this->closing() );
+		$lines[] = self::field( self::voice_label(), $this->closing() );
 		return $lines;
 	}
 
@@ -321,7 +330,7 @@ class AIVD_Repurpose {
 			self::field( __( 'On-screen text', 'trailseo-ai-visibility' ), $this->title ),
 			'',
 			'8–20 s · ' . __( 'Context', 'trailseo-ai-visibility' ),
-			self::field( __( 'Voice', 'trailseo-ai-visibility' ), $this->opening() ),
+			self::field( self::voice_label(), $this->opening() ),
 		);
 		foreach ( $this->ideas( $count ) as $i => $idea ) {
 			$end     = $i === $count - 1 ? 80 : $start + $each;
@@ -329,13 +338,13 @@ class AIVD_Repurpose {
 			/* translators: %d: number. */
 			$lines[] = $start . '–' . $end . ' s · ' . sprintf( __( 'Point %d', 'trailseo-ai-visibility' ), $i + 1 );
 			$lines[] = self::field( __( 'On-screen text', 'trailseo-ai-visibility' ), $idea[0] );
-			$lines[] = self::field( __( 'Voice', 'trailseo-ai-visibility' ), $idea[1] );
+			$lines[] = self::field( self::voice_label(), $idea[1] );
 			$lines[] = self::field( __( 'Shot', 'trailseo-ai-visibility' ), $this->shot( $i ) );
 			$start   = $end;
 		}
 		$lines[] = '';
 		$lines[] = '80–90 s · ' . __( 'Closing', 'trailseo-ai-visibility' );
-		$lines[] = self::field( __( 'Voice', 'trailseo-ai-visibility' ), $this->closing() );
+		$lines[] = self::field( self::voice_label(), $this->closing() );
 		return $lines;
 	}
 

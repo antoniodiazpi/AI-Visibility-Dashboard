@@ -237,7 +237,13 @@ class Test_AIVD_Local_Mode extends AIVD_Local_Test_Case {
 	public function test_integrations_are_absent_off_and_then_on() {
 		$post = $this->make_post( self::fixture( 'guia-larga' ), array( 'post_title' => 'Guía privadísima' ) );
 		$args = array( 'post_id' => (string) $post->ID );
-		$this->assertStringNotContainsString( 'vuela', strtolower( $this->screen( 'repurpose', $args ) ) );
+		$html = $this->screen( 'repurpose', $args );
+		$this->assertStringContainsString( 'href="' . AIVD_Links::VIDEO_GUIDE . '"', $html );
+		$this->assertStringContainsString( 'It has affiliate links', $html );
+		$this->assertStringContainsString( 'data-aivd-lines="Voice"', $html );
+		foreach ( array( 'carousel', 'newsletter', 'social' ) as $other ) {
+			$this->assertStringNotContainsString( 'aivd-next', $this->screen( 'repurpose', $args + array( 'format' => $other ) ), $other );
+		}
 
 		require_once dirname( __DIR__ ) . '/addons/trailseo-ai-visibility-vuela/trailseo-ai-visibility-vuela.php';
 		add_filter( 'aivd_integrations', 'aivd_vuela_register' );
@@ -248,6 +254,7 @@ class Test_AIVD_Local_Mode extends AIVD_Local_Test_Case {
 		$html = $this->screen( 'repurpose', $args );
 		preg_match( '/<a class="button" href="([^"]+)"[^>]*rel="([^"]+)"/', $html, $m );
 		$this->assertSame( 'https://codigoia.com/a/vuelaai', $m[1] );
+		$this->assertStringNotContainsString( AIVD_Links::VIDEO_GUIDE, $html, 'One route, not two.' );
 		$this->assertSame( 'sponsored nofollow noopener noreferrer', $m[2] );
 		$this->assertLessThan( strpos( $html, 'https://codigoia.com' ), strpos( $html, 'may receive a commission' ), 'Disclosed before the link.' );
 		$this->assertStringContainsString( 'value="aivd_download"', $html );
@@ -325,7 +332,7 @@ class Test_AIVD_Local_Mode extends AIVD_Local_Test_Case {
 	public function test_links_are_plain_until_an_integration_is_on() {
 		foreach ( array( 'overview', 'help' ) as $tab ) {
 			$html = $this->screen( $tab );
-			foreach ( array( 'https://trailseo.com/', 'https://mencoro.com/', 'https://vuela.ai/' ) as $url ) {
+			foreach ( array( 'https://trailseo.com/', 'https://mencoro.com/', AIVD_Links::VIDEO_GUIDE ) as $url ) {
 				$this->assertStringContainsString( 'href="' . $url . '"', $html );
 			}
 			$this->assertStringNotContainsString( 'sponsored', $html );
@@ -338,7 +345,7 @@ class Test_AIVD_Local_Mode extends AIVD_Local_Test_Case {
 		$this->assertStringNotContainsString( 'codigoia.com', $this->screen( 'help' ), 'Off by default.' );
 		AIVD_Integrations::save( array( 'vuela' ) );
 		$html = $this->screen( 'help' );
-		$this->assertStringNotContainsString( 'https://vuela.ai/', $html );
+		$this->assertStringNotContainsString( AIVD_Links::VIDEO_GUIDE, $html );
 		$this->assertStringContainsString( 'href="https://codigoia.com/a/vuelaai" target="_blank" rel="sponsored', $html );
 		$this->assertLessThan( strpos( $html, 'https://codigoia.com' ), strpos( $html, 'may receive a commission' ), 'Disclosed before the link.' );
 		remove_filter( 'aivd_integrations', 'aivd_vuela_register' );

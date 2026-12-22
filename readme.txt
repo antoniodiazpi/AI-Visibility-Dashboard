@@ -69,7 +69,7 @@ The local analysis and the scripts use no external service. Only if you save a M
 
 Mencoro terms of use and privacy policy: https://mencoro.com/legal/
 
-The plugin does not contact any other service and collects no usage data.
+The plugin does not contact any other service and collects no usage data. It shows links to trailseo.com and mencoro.com, which only open if you click them. The video guide on trailseo.com has affiliate links to Vuela AI: TrailSEO may receive a commission.
 
 == Installation ==
 
@@ -130,7 +130,8 @@ Use the `aivd_cache_ttl` filter, in seconds.
 = 2.0.0 =
 * New: works without an account. Local analysis of your published content with up to three posts to review each week, their reasons and actions.
 * New: its own panel in the admin menu, TrailSEO AI, with Overview, Opportunities, Repurpose and Help.
-* New: links to TrailSEO, Mencoro and Vuela AI in Overview and Help. They are plain links: nothing is loaded from those sites and there are no referral codes.
+* New: next step for video scripts, with a button to copy only the voice-over and a link to a guide.
+* New: links to TrailSEO, Mencoro and the video guide in Overview and Help. Nothing is loaded from those sites and the addresses carry no referral codes. The guide, on trailseo.com, has affiliate links to Vuela AI, and the plugin says so next to the link.
 * New: "Editorial review" column in the lists and box in the block and classic editors.
 * New: turn a post into five editable formats, to copy or download as TXT.
 * New: settings split into General, Mencoro and Integrations, each saved on its own. "Who sees the widget" is now in General.

@@ -8,13 +8,19 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Plain links to each home page: nothing is loaded from them, and the address
- * carries neither a referral code nor anything about this site.
+ * Plain links: nothing is loaded from them, and the address carries neither a
+ * referral code nor anything about this site.
  *
  * An integration turned on by an administrator replaces the link with the same
  * identifier, and then its disclosure is shown before the link.
  */
 class AIVD_Links {
+
+	/**
+	 * Guide on the plugin author's site: how to turn a script into a video. It is
+	 * a real article, not a redirect, and it is where the affiliate links are.
+	 */
+	const VIDEO_GUIDE = 'https://trailseo.com/articulo-a-video/';
 
 	/**
 	 * Links to show, in order.
@@ -39,10 +45,10 @@ class AIVD_Links {
 			),
 			'vuela'    => array(
 				'name'       => 'Vuela AI',
-				'text'       => __( 'Creates videos, images and voice-overs with AI. Prepare a script in Repurpose, copy it and paste it there.', 'trailseo-ai-visibility' ),
-				'url'        => 'https://vuela.ai/',
-				'button'     => __( 'Visit Vuela AI', 'trailseo-ai-visibility' ),
-				'disclosure' => '',
+				'text'       => __( 'Creates videos, images and voice-overs with AI. The guide shows how to go from an article to a finished video.', 'trailseo-ai-visibility' ),
+				'url'        => self::VIDEO_GUIDE,
+				'button'     => __( 'See how it is done', 'trailseo-ai-visibility' ),
+				'disclosure' => self::guide_note(),
 			),
 		);
 
@@ -54,6 +60,39 @@ class AIVD_Links {
 			}
 		}
 		return $links;
+	}
+
+	/**
+	 * What to know before opening the guide.
+	 *
+	 * @return string
+	 */
+	private static function guide_note() {
+		return __( 'Guide in Spanish on trailseo.com. It has affiliate links: TrailSEO may receive a commission.', 'trailseo-ai-visibility' );
+	}
+
+	/**
+	 * What to do with a video script once it is ready. The other formats do not need it.
+	 *
+	 * @param string $format Format of the text.
+	 */
+	public static function render_next_step( $format ) {
+		if ( ! in_array( $format, array( 'vertical', 'explainer' ), true ) ) {
+			return;
+		}
+		echo '<section class="aivd-next" aria-labelledby="aivd-next-title"><h3 id="aivd-next-title">' . esc_html__( 'Next step: turn it into a video', 'trailseo-ai-visibility' ) . '</h3><ol>';
+		echo '<li>' . esc_html__( 'Fill in the parts in square brackets and write your closing line.', 'trailseo-ai-visibility' ) . '</li>';
+		echo '<li>' . esc_html__( 'Copy the voice-over, without the instructions or the shots.', 'trailseo-ai-visibility' );
+		echo ' <button type="button" class="button button-small" data-aivd-copy="aivd-text" data-aivd-lines="' . esc_attr( AIVD_Repurpose::voice_label() ) . '" hidden>' . esc_html__( 'Copy only the voice-over', 'trailseo-ai-visibility' ) . '</button> <span role="status" data-aivd-copy-status></span></li>';
+		echo '<li>' . esc_html__( 'Record it yourself, or paste it into a video tool such as Vuela AI.', 'trailseo-ai-visibility' );
+		if ( ! AIVD_Integrations::is_offered( 'vuela' ) ) {
+			echo ' <a href="' . esc_url( self::VIDEO_GUIDE ) . '" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">' . esc_html__( 'See how it is done, step by step', 'trailseo-ai-visibility' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'trailseo-ai-visibility' ) . '</span></a>';
+		}
+		echo '</li></ol>';
+		if ( ! AIVD_Integrations::is_offered( 'vuela' ) ) {
+			echo '<p class="aivd-note">' . esc_html( self::guide_note() ) . '</p>';
+		}
+		echo '</section>';
 	}
 
 	/**
@@ -71,7 +110,7 @@ class AIVD_Links {
 			if ( 'mencoro' === $id && current_user_can( 'manage_options' ) && ! AIVD_Settings::is_configured() ) {
 				echo '<a class="button" href="' . esc_url( AIVD_Settings::page_url( 'mencoro' ) ) . '">' . esc_html__( 'Connect Mencoro', 'trailseo-ai-visibility' ) . '</a>';
 			}
-			$rel = '' !== $link['disclosure'] ? 'sponsored nofollow noopener noreferrer' : 'noopener noreferrer';
+			$rel = 'vuela' === $id && self::VIDEO_GUIDE !== $link['url'] ? 'sponsored nofollow noopener noreferrer' : 'noopener noreferrer';
 			echo '<a class="button" href="' . esc_url( $link['url'], array( 'https' ) ) . '" target="_blank" rel="' . esc_attr( $rel ) . '" referrerpolicy="no-referrer">' . esc_html( $link['button'] ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'trailseo-ai-visibility' ) . '</span></a></p></li>';
 		}
 		echo '</ul></section>';

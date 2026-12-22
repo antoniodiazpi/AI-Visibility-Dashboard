@@ -738,6 +738,7 @@ class AIVD_Workspace {
 		echo '<p class="aivd-actions"><button type="button" class="button" data-aivd-copy="aivd-text" hidden>' . esc_html__( 'Copy text', 'trailseo-ai-visibility' ) . '</button> ';
 		echo '<button type="submit" class="button">' . esc_html__( 'Download TXT', 'trailseo-ai-visibility' ) . '</button> <span role="status" data-aivd-copy-status></span></p></form>';
 
+		AIVD_Links::render_next_step( $format );
 		AIVD_Integrations::render_for( $format );
 	}
 

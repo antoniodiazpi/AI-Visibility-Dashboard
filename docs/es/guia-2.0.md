@@ -25,12 +25,16 @@ En Ajustes → General eliges qué tipos de contenido se analizan y si se muestr
 
 ## El panel
 
-**TrailSEO AI** tiene su propia entrada en el menú lateral, con Resumen, Oportunidades, Reutilizar, Ayuda y Ajustes. En Resumen y en Ayuda hay enlaces a TrailSEO, Mencoro y Vuela AI. Son enlaces normales: no cargan nada ni llevan códigos de seguimiento.
+**TrailSEO AI** tiene su propia entrada en el menú lateral, con Resumen, Oportunidades, Reutilizar, Ayuda y Ajustes. En Resumen y en Ayuda hay enlaces a TrailSEO, a Mencoro y a la guía para hacer vídeos con Vuela AI. No cargan nada ni llevan códigos de seguimiento.
+
+## Del guion al vídeo
+
+Debajo de los guiones de vídeo tienes el siguiente paso: completar los huecos, pulsar **Copiar solo la voz** y grabarla o pegarla en una herramienta de vídeo. El enlace abre una guía en trailseo.com que lo explica con Vuela AI. Esa guía tiene enlaces de afiliado, y el plugin lo avisa.
 
 ## Conexión opcional
 
 - **Mencoro:** Ajustes → Visibilidad en IA → Mencoro. Pega la clave, guarda y elige el proyecto. Detalles en [Primeros pasos](primeros-pasos.md).
-- **Vuela AI:** es un complemento aparte (`trailseo-ai-visibility-vuela-1.0.0.zip`), porque añade un enlace de afiliación y WordPress.org no admite seguir referidos desde el panel. Instálalo y actívalo en Ajustes → Integraciones: el enlace del panel pasa a ser el de afiliación, con su aviso, y aparece también debajo de los guiones. Sin él, los guiones funcionan igual.
+- **Vuela AI, directo:** el complemento `trailseo-ai-visibility-vuela-1.0.0.zip` cambia la guía por el enlace de afiliado directo, con su aviso. No hace falta y se distribuye fuera de WordPress.org. Se activa en Ajustes → Integraciones.
 
 ## Permisos
 

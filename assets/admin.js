@@ -25,18 +25,41 @@
 	/* Copy button, hidden unless this script runs. */
 	document.querySelectorAll( '[data-aivd-copy]' ).forEach( function ( button ) {
 		var field = document.getElementById( button.getAttribute( 'data-aivd-copy' ) );
-		var status = document.querySelector( '[data-aivd-copy-status]' );
+		var status = button.parentNode.querySelector( '[data-aivd-copy-status]' );
+		var label = button.getAttribute( 'data-aivd-lines' );
+
+		// The whole text or, with a label, only what follows it on each line.
+		function wanted() {
+			if ( ! label ) {
+				return field.value;
+			}
+			return field.value.split( '\n' ).filter( function ( line ) {
+				return 0 === line.indexOf( label + ':' );
+			} ).map( function ( line ) {
+				return line.slice( label.length + 1 ).trim();
+			} ).join( '\n' );
+		}
 
 		function done( ok ) {
 			status.textContent = ok ? texts.copied : texts.notCopied;
 		}
 		function fallback() {
 			var ok = false;
-			field.focus();
-			field.select();
+			var source = field;
+			if ( label ) {
+				source = document.createElement( 'textarea' );
+				source.value = wanted();
+				document.body.appendChild( source );
+			}
+			source.focus();
+			source.select();
 			try {
 				ok = document.execCommand( 'copy' );
 			} catch ( e ) {}
+			if ( label ) {
+				document.body.removeChild( source );
+				button.focus();
+			}
 			done( ok );
 		}
 
@@ -44,7 +67,7 @@
 		button.addEventListener( 'click', function () {
 			status.textContent = '';
 			if ( window.navigator.clipboard && window.isSecureContext ) {
-				window.navigator.clipboard.writeText( field.value ).then( function () {
+				window.navigator.clipboard.writeText( wanted() ).then( function () {
 					done( true );
 				}, fallback );
 			} else {
