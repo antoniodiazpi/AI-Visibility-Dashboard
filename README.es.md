@@ -1,8 +1,18 @@
-# TrailSEO AI Visibility for Mencoro
+# TrailSEO AI Visibility
 
-**Descubre cómo hablan de tu marca ChatGPT, Claude, Perplexity y Google IA, sin salir del escritorio de WordPress.**
+**Descubre qué tres contenidos revisar esta semana, por qué y qué hacer con ellos, sin crear ninguna cuenta. Conecta Mencoro para seguir también tu marca en las respuestas de IA.**
 
 🇬🇧 **[Read in English](README.md)** · 📖 **[Documentación completa](docs/es/README.md)**
+
+## Sin cuenta
+
+- **Hasta tres contenidos que revisar cada semana**, con un motivo concreto y acciones: editar, preparar guion, aplazar 7 días o marcar como revisado.
+- **Revisión editorial** en los listados y en los dos editores, con la evidencia de cada comprobación. Nunca ejecuta shortcodes ni bloques dinámicos.
+- **Reutilizar** una entrada como vídeo vertical, vídeo explicativo, carrusel, newsletter o publicación social, para editar, copiar o descargar en TXT.
+
+Todo se hace en tu propio servidor: no se envía nada ni se cambia ningún artículo. Está en **Herramientas → TrailSEO AI Visibility** y en el widget del Escritorio. Son observaciones sobre cómo está construido el contenido, no una nota de visibilidad. Empieza por la [guía de la 2.0](docs/es/guia-2.0.md).
+
+## Con una cuenta de Mencoro (opcional)
 
 Plugin gratuito para WordPress que añade un widget de **Visibilidad en IA** al Escritorio, con los datos de tu proyecto de [Mencoro](https://mencoro.com/). Las métricas de GEO (optimización para motores generativos) suelen vivir en una herramienta aparte que nadie abre. Este plugin las pone donde el dueño de la web, sus editores y tus clientes ya miran cada día.
 
@@ -31,13 +41,13 @@ Motores: ChatGPT, Claude, Perplexity, Google AI Overviews y Google Modo IA, los 
 ## Requisitos
 
 - WordPress 6.5 o superior y PHP 7.4 o superior.
-- Una cuenta de Mencoro con un proyecto y una **clave de API** (Mencoro → menú de usuario → *API keys*). Basta con el permiso `read` (lectura).
+- Opcional, para ver cómo te mencionan las IA: una cuenta de Mencoro con un proyecto y una **clave de API** (Mencoro → menú de usuario → *API keys*). Basta con el permiso `read` (lectura).
 
 ## Instalación
 
 1. Descarga el zip de la última versión (o clona este repositorio en `wp-content/plugins/trailseo-ai-visibility`).
 2. En WordPress, ve a **Plugins → Añadir nuevo → Subir plugin**, sube el zip y actívalo.
-3. Entra en **Ajustes → Visibilidad en IA**, pega tu clave y pulsa **Guardar y comprobar la conexión**.
+3. Para conectar Mencoro (opcional), entra en **Ajustes → Visibilidad en IA → Mencoro**, pega tu clave y pulsa **Guardar y comprobar la conexión**.
 4. Elige tu proyecto, guarda y abre el **Escritorio**.
 
 **¿Vienes de la 1.0.0 o la 1.0.1 instalada desde GitHub?** En la 1.0.2 el plugin cambió de nombre y ahora vive en la carpeta `trailseo-ai-visibility`. Desactiva la versión antigua, instala y activa la nueva (se conservan los ajustes) y borra a mano la carpeta antigua `ai-visibility-dashboard`. No uses **Borrar** con la versión antigua: eliminaría los ajustes que comparten las dos.
@@ -59,7 +69,7 @@ Motores: ChatGPT, Claude, Perplexity, Google AI Overviews y Google Modo IA, los 
 ## Privacidad y seguridad
 
 - El plugin solo se comunica con `api.mencoro.com`, con tu clave y con peticiones de **solo lectura**. Nunca crea, cambia ni borra nada en Mencoro.
-- No envía nada sobre tu web ni tus visitantes, no añade nada a la parte pública y no carga scripts externos. El widget se genera en el servidor: cero JavaScript.
+- No envía nada sobre tu web ni tus visitantes, no añade nada a la parte pública y no carga scripts externos. El widget funciona sin JavaScript; un pequeño script local en la pantalla del plugin y en los editores solo ahorra clics.
 - La clave nunca se vuelve a mostrar en la página (solo sus cuatro últimos caracteres) y la opción que la guarda no se carga automáticamente.
 - Los datos se consideran recientes durante 6 horas (Mencoro revisa casi todas las consultas una vez al día). Cada actualización hace 7 peticiones a la API.
 - **El Escritorio nunca espera a Mencoro si tiene algo que mostrar.** Las cifras desactualizadas se muestran con su antigüedad mientras una única actualización en segundo plano (WP-Cron) trae las nuevas. Si Mencoro va lento o está caído, se mantienen las últimas cifras válidas; el plugin respeta `Retry-After` y espera de 1 a 30 minutos ante otros errores. Nunca hay dos actualizaciones a la vez.
@@ -79,13 +89,13 @@ Motores: ChatGPT, Claude, Perplexity, Google AI Overviews y Google Modo IA, los 
 
 Rutas que usa (todas `GET`, ver la [documentación de la API de Mencoro](https://mencoro.com/api-docs/)): `me`, `organizations`, `projects`, `projects/{id}`, `available-filters`, `metrics`, `timeseries`, `cited-sources`, `metrics/movers`.
 
-Normas de código, PHPCompatibility (PHP 7.4+) y una batería PHPUnit sobre la librería de tests de WordPress se ejecutan en CI; consulta [CONTRIBUTING.md](CONTRIBUTING.md). Plugin Check 2.2.0 no informa de errores.
+Normas de código, PHPCompatibility (PHP 7.4+) y una batería PHPUnit sobre la librería de tests de WordPress se ejecutan en CI; consulta [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Traducciones
 
 Los textos de origen están en inglés. El dominio de texto es `trailseo-ai-visibility`; la plantilla `.pot` y la traducción al español de España están en `languages/`.
 
-En los sitios que instalan el plugin desde WordPress.org, WordPress carga las traducciones automáticamente desde los paquetes de idioma de [translate.wordpress.org](https://translate.wordpress.org/), que es también donde se aportan nuevos idiomas. Si instalas desde este repositorio, copia `languages/trailseo-ai-visibility-es_ES.mo` y `.l10n.php` a `wp-content/languages/plugins/` para tenerlo en español.
+El español de España va incluido. En otros idiomas, WordPress carga los paquetes de [translate.wordpress.org](https://translate.wordpress.org/), que es también donde se aportan.
 
 ## Licencia
 

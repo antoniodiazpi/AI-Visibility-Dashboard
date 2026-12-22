@@ -2,7 +2,7 @@
 
 [Documentation](README.md) › Getting started
 
-From zero to the widget on your Dashboard in about five minutes.
+How to connect Mencoro and see its figures on your Dashboard, in about five minutes. To use the plugin without an account, install it and go to Tools → TrailSEO AI Visibility.
 
 ## What you need
 

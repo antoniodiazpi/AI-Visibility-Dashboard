@@ -188,9 +188,10 @@ class AIVD_Settings {
 	/**
 	 * URL of the settings screen.
 	 *
+	 * @param string $section Optional section: general, mencoro or integrations.
 	 * @return string
 	 */
-	public static function page_url() {
-		return admin_url( 'options-general.php?page=ai-visibility-dashboard' );
+	public static function page_url( $section = '' ) {
+		return admin_url( 'options-general.php?page=ai-visibility-dashboard' . ( '' !== $section ? '&section=' . $section : '' ) );
 	}
 }

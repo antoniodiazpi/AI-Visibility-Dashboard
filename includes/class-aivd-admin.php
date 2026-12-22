@@ -21,6 +21,8 @@ class AIVD_Admin {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_action( 'admin_post_aivd_save', array( __CLASS__, 'handle_save' ) );
+		add_action( 'admin_post_aivd_save_general', array( __CLASS__, 'handle_save_general' ) );
+		add_action( 'admin_post_aivd_save_integrations', array( __CLASS__, 'handle_save_integrations' ) );
 		add_action( 'admin_post_aivd_refresh', array( __CLASS__, 'handle_refresh' ) );
 	}
 
@@ -115,8 +117,10 @@ class AIVD_Admin {
 		// Every engine ticked is stored as "all", so engines added later are included too.
 		$changes['engines'] = count( $engines ) === count( AIVD_Settings::AI_ENGINES ) ? array() : $engines;
 
-		$audience            = isset( $_POST['aivd_audience'] ) ? sanitize_key( wp_unslash( $_POST['aivd_audience'] ) ) : '';
-		$changes['audience'] = 'editors' === $audience ? 'editors' : 'administrators';
+		// Now in the General section; still accepted here from a form left open during the update.
+		if ( isset( $_POST['aivd_audience'] ) ) {
+			$changes['audience'] = 'editors' === sanitize_key( wp_unslash( $_POST['aivd_audience'] ) ) ? 'editors' : 'administrators';
+		}
 
 		AIVD_Settings::update( $changes );
 		AIVD_Settings::flush_cache();
@@ -136,7 +140,48 @@ class AIVD_Admin {
 			}
 		}
 
-		wp_safe_redirect( AIVD_Settings::page_url() );
+		wp_safe_redirect( AIVD_Settings::page_url( 'mencoro' ) );
+		exit;
+	}
+
+	/**
+	 * Saves the General section. Never touches Mencoro nor contacts it.
+	 */
+	public static function handle_save_general() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to change these settings.', 'trailseo-ai-visibility' ), 403 );
+		}
+		check_admin_referer( 'aivd_save_general' );
+
+		$audience = isset( $_POST['aivd_audience'] ) ? sanitize_key( wp_unslash( $_POST['aivd_audience'] ) ) : '';
+		AIVD_Settings::update( array( 'audience' => 'editors' === $audience ? 'editors' : 'administrators' ) );
+
+		$types = isset( $_POST['aivd_post_types'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['aivd_post_types'] ) ) : array();
+		update_option(
+			AIVD_Radar::LOCAL_OPTION,
+			array(
+				'post_types' => array_values( array_intersect( array_keys( AIVD_Radar::available_post_types() ), $types ) ),
+				'column'     => ! empty( $_POST['aivd_column'] ),
+			),
+			false
+		);
+
+		self::notice( 'success', __( 'Settings saved.', 'trailseo-ai-visibility' ) );
+		wp_safe_redirect( AIVD_Settings::page_url( 'general' ) );
+		exit;
+	}
+
+	/**
+	 * Saves the Integrations section. Never touches Mencoro nor contacts anyone.
+	 */
+	public static function handle_save_integrations() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to change these settings.', 'trailseo-ai-visibility' ), 403 );
+		}
+		check_admin_referer( 'aivd_save_integrations' );
+		AIVD_Integrations::save( isset( $_POST['aivd_enabled'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['aivd_enabled'] ) ) : array() );
+		self::notice( 'success', __( 'Settings saved.', 'trailseo-ai-visibility' ) );
+		wp_safe_redirect( AIVD_Settings::page_url( 'integrations' ) );
 		exit;
 	}
 
@@ -235,20 +280,121 @@ class AIVD_Admin {
 	}
 
 	/**
-	 * Renders the screen.
+	 * Renders the screen: one section at a time, each with its own form.
 	 */
 	public static function render() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
-
-		$settings   = AIVD_Settings::all();
-		$key_source = AIVD_Settings::key_source();
-		$hint       = AIVD_Settings::key_hint();
-		$notice     = get_transient( 'aivd_notice_' . get_current_user_id() );
+		$sections = array(
+			'general'      => __( 'General', 'trailseo-ai-visibility' ),
+			'mencoro'      => 'Mencoro',
+			'integrations' => __( 'Integrations', 'trailseo-ai-visibility' ),
+		);
+		$section  = isset( $_GET['section'] ) ? sanitize_key( wp_unslash( $_GET['section'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Chooses what to show.
+		if ( ! isset( $sections[ $section ] ) ) {
+			// Connected sites keep landing where they always did.
+			$section = '' !== AIVD_Settings::key_source() ? 'mencoro' : 'general';
+		}
+		$notice = get_transient( 'aivd_notice_' . get_current_user_id() );
 		if ( $notice ) {
 			delete_transient( 'aivd_notice_' . get_current_user_id() );
 		}
+
+		echo '<div class="wrap aivd-settings"><h1>' . esc_html__( 'AI Visibility', 'trailseo-ai-visibility' ) . '</h1>';
+		echo '<nav class="nav-tab-wrapper" aria-label="' . esc_attr__( 'Sections', 'trailseo-ai-visibility' ) . '">';
+		foreach ( $sections as $id => $label ) {
+			echo '<a class="nav-tab' . ( $id === $section ? ' nav-tab-active' : '' ) . '"' . ( $id === $section ? ' aria-current="page"' : '' ) . ' href="' . esc_url( AIVD_Settings::page_url( $id ) ) . '">' . esc_html( $label ) . '</a>';
+		}
+		echo '<a class="aivd-tabs__settings" href="' . esc_url( AIVD_Workspace::url() ) . '">' . esc_html__( 'Open the overview', 'trailseo-ai-visibility' ) . '</a></nav>';
+
+		if ( is_array( $notice ) && ! empty( $notice['message'] ) ) {
+			echo '<div class="notice notice-' . ( 'error' === $notice['type'] ? 'error' : 'success' ) . ' is-dismissible"><p>' . esc_html( $notice['message'] ) . '</p></div>';
+		}
+
+		if ( 'general' === $section ) {
+			self::render_general();
+		} elseif ( 'integrations' === $section ) {
+			self::render_integrations();
+		} else {
+			self::render_mencoro();
+		}
+		echo '</div>';
+	}
+
+	/**
+	 * General section: who uses the plugin and what is analysed. Local only.
+	 */
+	private static function render_general() {
+		$local    = AIVD_Radar::local_settings();
+		$audience = AIVD_Settings::get( 'audience' );
+		?>
+		<p class="aivd-lead"><?php esc_html_e( 'The local analysis works on your own site, without an account and without sending your texts to anyone.', 'trailseo-ai-visibility' ); ?></p>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="aivd_save_general">
+			<?php wp_nonce_field( 'aivd_save_general' ); ?>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Who sees the widget', 'trailseo-ai-visibility' ); ?></th>
+					<td>
+						<fieldset>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Who sees the widget', 'trailseo-ai-visibility' ); ?></legend>
+							<label class="aivd-check"><input type="radio" name="aivd_audience" value="administrators" <?php checked( 'editors' !== $audience ); ?>> <?php esc_html_e( 'Administrators', 'trailseo-ai-visibility' ); ?></label>
+							<label class="aivd-check"><input type="radio" name="aivd_audience" value="editors" <?php checked( 'editors' === $audience ); ?>> <?php esc_html_e( 'Editors and administrators', 'trailseo-ai-visibility' ); ?></label>
+							<p class="description"><?php esc_html_e( 'Also for the overview, the column and the box in the editor. Editors only see content they can edit, and never the settings or the key.', 'trailseo-ai-visibility' ); ?></p>
+						</fieldset>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Content to analyse', 'trailseo-ai-visibility' ); ?></th>
+					<td>
+						<fieldset>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Content to analyse', 'trailseo-ai-visibility' ); ?></legend>
+							<?php foreach ( AIVD_Radar::available_post_types() as $name => $type ) : ?>
+								<label class="aivd-check"><input type="checkbox" name="aivd_post_types[]" value="<?php echo esc_attr( $name ); ?>" <?php checked( in_array( $name, AIVD_Radar::post_types(), true ) ); ?>> <?php echo esc_html( $type->labels->name ); ?></label>
+							<?php endforeach; ?>
+							<p class="description"><?php esc_html_e( 'Only published, public content without a password. After changing this, analyse your content again.', 'trailseo-ai-visibility' ); ?></p>
+						</fieldset>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Lists of content', 'trailseo-ai-visibility' ); ?></th>
+					<td><label><input type="checkbox" name="aivd_column" value="1" <?php checked( $local['column'] ); ?>> <?php esc_html_e( 'Show the “Editorial review” column', 'trailseo-ai-visibility' ); ?></label></td>
+				</tr>
+			</table>
+			<?php submit_button( __( 'Save general settings', 'trailseo-ai-visibility' ) ); ?>
+		</form>
+		<?php
+	}
+
+	/**
+	 * Integrations section: what the active add-ons offer.
+	 */
+	private static function render_integrations() {
+		$available = AIVD_Integrations::available();
+		echo '<p class="aivd-lead">' . esc_html__( 'Optional links to other tools, added by separate add-ons and off by default. The scripts can always be prepared, copied and downloaded without them.', 'trailseo-ai-visibility' ) . '</p>';
+		if ( ! $available ) {
+			echo '<p>' . esc_html__( 'No add-on with integrations is active on this site.', 'trailseo-ai-visibility' ) . '</p>';
+			return;
+		}
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="aivd_save_integrations">';
+		wp_nonce_field( 'aivd_save_integrations' );
+		echo '<table class="form-table" role="presentation">';
+		foreach ( $available as $id => $item ) {
+			echo '<tr><th scope="row">' . esc_html( $item['label'] ) . '</th><td><label><input type="checkbox" name="aivd_enabled[]" value="' . esc_attr( $id ) . '"' . checked( AIVD_Integrations::is_enabled( $id ), true, false ) . '> ' . esc_html( $item['description'] ) . '</label><p class="description">' . esc_html( $item['disclosure'] ) . '</p></td></tr>';
+		}
+		echo '</table>';
+		submit_button( __( 'Save integrations', 'trailseo-ai-visibility' ) );
+		echo '</form>';
+	}
+
+	/**
+	 * Mencoro section: the only one that talks to Mencoro, and only with a key.
+	 */
+	private static function render_mencoro() {
+		$settings   = AIVD_Settings::all();
+		$key_source = AIVD_Settings::key_source();
+		$hint       = AIVD_Settings::key_hint();
 
 		$projects = '' !== $key_source ? self::projects() : array();
 		$selected = $settings['organization_id'] && $settings['project_id'] ? $settings['organization_id'] . '|' . $settings['project_id'] : '';
@@ -257,15 +403,9 @@ class AIVD_Admin {
 		}
 		$engines = empty( $settings['engines'] ) ? AIVD_Settings::AI_ENGINES : (array) $settings['engines'];
 		?>
-		<div class="wrap aivd-settings">
-			<h1><?php esc_html_e( 'AI Visibility', 'trailseo-ai-visibility' ); ?></h1>
 			<p class="aivd-lead">
 				<?php esc_html_e( 'See on your Dashboard how ChatGPT, Claude, Perplexity and Google AI mention your brand: Share of Voice, mention rate, sentiment, competitors and the sources they cite. The data comes from your Mencoro project.', 'trailseo-ai-visibility' ); ?>
 			</p>
-
-			<?php if ( is_array( $notice ) && ! empty( $notice['message'] ) ) : ?>
-				<div class="notice notice-<?php echo 'error' === $notice['type'] ? 'error' : 'success'; ?> is-dismissible"><p><?php echo esc_html( $notice['message'] ); ?></p></div>
-			<?php endif; ?>
 
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="aivd_save">
@@ -377,17 +517,6 @@ class AIVD_Admin {
 							<p class="description"><?php esc_html_e( 'Trends compare with the previous period of the same length.', 'trailseo-ai-visibility' ); ?></p>
 						</td>
 					</tr>
-					<tr>
-						<th scope="row"><?php esc_html_e( 'Who sees the widget', 'trailseo-ai-visibility' ); ?></th>
-						<td>
-							<fieldset>
-								<legend class="screen-reader-text"><?php esc_html_e( 'Who sees the widget', 'trailseo-ai-visibility' ); ?></legend>
-								<label class="aivd-check"><input type="radio" name="aivd_audience" value="administrators" <?php checked( 'editors' !== $settings['audience'] ); ?>> <?php esc_html_e( 'Administrators', 'trailseo-ai-visibility' ); ?></label>
-								<label class="aivd-check"><input type="radio" name="aivd_audience" value="editors" <?php checked( 'editors' === $settings['audience'] ); ?>> <?php esc_html_e( 'Editors and administrators', 'trailseo-ai-visibility' ); ?></label>
-								<p class="description"><?php esc_html_e( 'Handy for agencies: let the client\'s editors see their AI visibility without access to the settings or the key.', 'trailseo-ai-visibility' ); ?></p>
-							</fieldset>
-						</td>
-					</tr>
 				</table>
 
 				<?php submit_button( __( 'Save and check connection', 'trailseo-ai-visibility' ) ); ?>
@@ -426,7 +555,6 @@ class AIVD_Admin {
 					?>
 				</p>
 			</div>
-		</div>
 		<?php
 	}
 

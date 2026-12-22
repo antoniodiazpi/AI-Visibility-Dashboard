@@ -6,6 +6,8 @@ What the plugin sends, stores and shows — useful for your own peace of mind, f
 
 ## What leaves your site
 
+The local analysis and the scripts send nothing: they are made on your server. The rest of this section applies only if you save a Mencoro key.
+
 The plugin talks to **one service: the Mencoro API (`https://api.mencoro.com`)**. Every request is a `GET` (read-only). It sends:
 
 - your API key, in the `Authorization` header;
@@ -33,6 +35,8 @@ Mencoro's terms and privacy policy: <https://mencoro.com/legal/>.
 | Last figures received | `wp_options`, options `aivd_snapshot_…` (at most 6) and the index `aivd_snapshots`, not autoloaded | Aggregated metrics, competitor names, cited domains and tracked query texts, plus the last error. No personal data, never the key. Deleted when the key, project or engines change. |
 | Update lock | `wp_options`, option `aivd_lock_…` | A timestamp that lives while one update runs (2 minutes at most). |
 | Project list, one-time notices | Transients named `aivd_…` | Expire within minutes. |
+| Local analysis | Tables `aivd_radar` and `aivd_decisions` | Per post: results of the checks, short evidence and a fingerprint, never the full text. Per user: what they snoozed or reviewed. Deleted as soon as the content stops being public. |
+| Local settings and progress | `wp_options`, options `aivd_local`, `aivd_scan`, `aivd_integrations` and `aivd_db_version`, not autoloaded | Kept apart from Mencoro's. |
 | Cache version | `wp_options`, option `aivd_cache_version` | A number bumped when the settings are saved. |
 
 Deleting the plugin from **Plugins** removes all of it, on every site of a multisite network.
@@ -48,7 +52,8 @@ Deleting the plugin from **Plugins** removes all of it, on every site of a multi
 
 - Nothing is added to the public side of your site: no scripts, styles, cookies or tracking.
 - In the admin, the plugin loads one small stylesheet, only on the Dashboard and its own settings screen.
-- No JavaScript, no external fonts, no CDN, no third-party libraries.
+- The widget uses no JavaScript. There is a small local script (`assets/admin.js`) on the plugin's own screen and in the editors only; everything works without it.
+- No external fonts, no CDN, no third-party libraries.
 
 ## Hardening checklist
 

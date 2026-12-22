@@ -6,7 +6,7 @@ Qué envía, qué guarda y qué muestra el plugin. Útil para tu tranquilidad, p
 
 ## Qué sale de tu web
 
-El plugin habla con **un único servicio: la API de Mencoro (`https://api.mencoro.com`)**. Todas las peticiones son `GET` (solo lectura). Envía:
+El análisis local y los guiones no envían nada: se hacen en tu servidor. Solo si guardas una clave de Mencoro, el plugin habla con **un único servicio: la API de Mencoro (`https://api.mencoro.com`)**. Todas las peticiones son `GET` (solo lectura). Envía:
 
 - tu clave de API, en la cabecera `Authorization`;
 - los identificadores de la organización y el proyecto que elegiste;
@@ -33,6 +33,8 @@ Condiciones y política de privacidad de Mencoro: <https://mencoro.com/legal/>.
 | Últimas cifras recibidas | `wp_options`, opciones `aivd_snapshot_…` (6 como mucho) y el índice `aivd_snapshots`, sin carga automática | Métricas agregadas, nombres de competidores, dominios citados y textos de las consultas seguidas, más el último error. Sin datos personales y nunca la clave. Se borran al cambiar la clave, el proyecto o los motores. |
 | Bloqueo de actualización | `wp_options`, opción `aivd_lock_…` | Una marca de tiempo que dura mientras se hace una actualización (2 minutos como mucho). |
 | Lista de proyectos, avisos puntuales | Transitorios `aivd_…` | Caducan en minutos. |
+| Análisis local | Tablas `aivd_radar` y `aivd_decisions` | Por contenido: resultado de las comprobaciones, evidencias breves y una huella, nunca el texto completo. Por usuario: qué ha aplazado o revisado. Se borra en cuanto el contenido deja de ser público. |
+| Ajustes y progreso locales | `wp_options`, opciones `aivd_local`, `aivd_scan`, `aivd_integrations` y `aivd_db_version`, sin carga automática | Separados de los de Mencoro. |
 | Versión de la caché | `wp_options`, opción `aivd_cache_version` | Un número que sube al guardar los ajustes. |
 
 Al borrar el plugin desde **Plugins** se elimina todo, en todos los sitios de una red multisitio.
@@ -47,8 +49,9 @@ Al borrar el plugin desde **Plugins** se elimina todo, en todos los sitios de un
 ## Parte pública y código de terceros
 
 - No añade nada a la parte pública de tu web: ni scripts, ni estilos, ni cookies, ni seguimiento.
-- En el panel carga una pequeña hoja de estilos, solo en el Escritorio y en su propia pantalla de ajustes.
-- Sin JavaScript, sin fuentes externas, sin CDN, sin librerías de terceros.
+- En el panel carga una pequeña hoja de estilos, solo en el Escritorio, en sus propias pantallas y en los editores.
+- El widget no usa JavaScript. Hay un pequeño script local (`assets/admin.js`), solo en la pantalla del plugin y en los editores; todo funciona también sin él.
+- Sin fuentes externas, sin CDN, sin librerías de terceros.
 
 ## Lista de comprobación
 

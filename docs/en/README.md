@@ -2,7 +2,7 @@
 
 🇪🇸 [Leer en español](../es/README.md) · [Back to the project](../../README.md)
 
-TrailSEO AI Visibility for Mencoro adds an **AI visibility** widget to the WordPress Dashboard: how ChatGPT, Claude, Perplexity and Google AI mention your brand, fed by your Mencoro project.
+TrailSEO AI Visibility tells you on the WordPress Dashboard which three posts to review this week and why, with no account. Connect your Mencoro project to also see how ChatGPT, Claude, Perplexity and Google AI mention your brand.
 
 ## Guides
 
@@ -17,7 +17,7 @@ TrailSEO AI Visibility for Mencoro adds an **AI visibility** widget to the WordP
 
 ## Quick answers
 
-- **Do I need Mencoro?** Yes: the plugin shows the data your Mencoro project collects. → [Getting started](getting-started.md#what-you-need)
+- **Do I need Mencoro?** Not to review and repurpose your posts. Yes to see how AI answers mention you. → [Getting started](getting-started.md#what-you-need)
 - **Can my client see it without the key?** Yes. → [For agencies](agencies.md#show-the-widget-to-the-client-not-the-key)
-- **Does it slow my site down?** No: admin only, no JavaScript, and the Dashboard never waits for Mencoro when it has data to show. → [Privacy and security](privacy-and-security.md#front-end-and-third-party-code)
+- **Does it slow my site down?** No: admin only, and the Dashboard never waits for Mencoro when it has data to show. → [Privacy and security](privacy-and-security.md#front-end-and-third-party-code)
 - **Why don't the numbers match Mencoro?** Usually engines, period or cache. → [Troubleshooting](troubleshooting.md#the-numbers-look-different-from-mencoro)

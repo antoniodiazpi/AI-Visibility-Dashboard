@@ -18,6 +18,8 @@
 		<properties>
 			<property name="text_domain" type="array">
 				<element value="trailseo-ai-visibility"/>
+				<!-- The optional add-on in addons/. -->
+				<element value="trailseo-ai-visibility-vuela"/>
 			</property>
 		</properties>
 	</rule>

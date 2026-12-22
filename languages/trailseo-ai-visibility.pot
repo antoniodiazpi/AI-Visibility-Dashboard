@@ -2,297 +2,359 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: TrailSEO AI Visibility for Mencoro 1.0.2\n"
-"Report-Msgid-Bugs-To: https://github.com/antoniodiazpi/AI-Visibility-Dashboard/issues\n"
+"Project-Id-Version: TrailSEO AI Visibility 2.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/antoniodiazpi/ai-visibility-dashboard/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-18T16:29:16+00:00\n"
+"POT-Creation-Date: 2026-12-22T13:18:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: trailseo-ai-visibility\n"
 
 #. Plugin Name of the plugin
-#: trailseo-ai-visibility.php:3
-msgid "TrailSEO AI Visibility for Mencoro"
+#: trailseo-ai-visibility.php
+msgid "TrailSEO AI Visibility"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: trailseo-ai-visibility.php:4
+#: trailseo-ai-visibility.php
 msgid "https://github.com/antoniodiazpi/ai-visibility-dashboard"
 msgstr ""
 
 #. Description of the plugin
-#: trailseo-ai-visibility.php:5
-msgid "See how ChatGPT, Claude, Perplexity and Google AI talk about your brand, right in the WordPress dashboard. Share of Voice, mention rate, sentiment, competitors and the sources AI answers cite, powered by your Mencoro account."
+#: trailseo-ai-visibility.php
+msgid "See which three posts to review this week, why, and what to do with them, without an account. Connect Mencoro to also follow how ChatGPT, Claude, Perplexity and Google AI talk about your brand."
 msgstr ""
 
 #. Author of the plugin
-#: trailseo-ai-visibility.php:9
+#: trailseo-ai-visibility.php
 msgid "TrailSEO"
 msgstr ""
 
 #. Author URI of the plugin
-#: trailseo-ai-visibility.php:10
+#: trailseo-ai-visibility.php
 msgid "https://trailseo.com"
 msgstr ""
 
-#: includes/class-aivd-admin.php:32
-#: includes/class-aivd-admin.php:33
-#: includes/class-aivd-admin.php:261
+#: includes/class-aivd-admin.php:34
+#: includes/class-aivd-admin.php:35
+#: includes/class-aivd-admin.php:304
 msgid "AI Visibility"
 msgstr ""
 
-#: includes/class-aivd-admin.php:62
+#: includes/class-aivd-admin.php:64
 msgid "Google AI Overviews"
 msgstr ""
 
-#: includes/class-aivd-admin.php:63
+#: includes/class-aivd-admin.php:65
 msgid "Google AI Mode"
 msgstr ""
 
-#: includes/class-aivd-admin.php:72
+#: includes/class-aivd-admin.php:74
+#: includes/class-aivd-admin.php:152
+#: includes/class-aivd-admin.php:179
 msgid "You are not allowed to change these settings."
 msgstr ""
 
-#: includes/class-aivd-admin.php:125
+#: includes/class-aivd-admin.php:129
 msgid "That does not look like a Mencoro API key, so it was not saved. Copy it again from Mencoro: it starts with mencoro_sk_ and has no spaces."
 msgstr ""
 
-#: includes/class-aivd-admin.php:127
+#: includes/class-aivd-admin.php:131
+#: includes/class-aivd-admin.php:169
+#: includes/class-aivd-admin.php:183
 msgid "Settings saved."
 msgstr ""
 
-#: includes/class-aivd-admin.php:133
+#: includes/class-aivd-admin.php:137
 msgid "Key saved and working. Now choose the project to show."
 msgstr ""
 
-#: includes/class-aivd-admin.php:135
+#: includes/class-aivd-admin.php:139
 msgid "Settings saved. The widget is ready on your Dashboard."
 msgstr ""
 
-#: includes/class-aivd-admin.php:151
+#: includes/class-aivd-admin.php:196
+#: includes/class-aivd-editor.php:221
+#: includes/class-aivd-workspace.php:108
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/class-aivd-admin.php:160
+#: includes/class-aivd-admin.php:205
 msgid "An update was already running. The figures below are the latest available."
 msgstr ""
 
-#: includes/class-aivd-admin.php:161
+#: includes/class-aivd-admin.php:206
 msgid "The data was updated less than a minute ago. Try again in a moment."
 msgstr ""
 
-#: includes/class-aivd-admin.php:162
+#: includes/class-aivd-admin.php:207
 msgid "Mencoro asked to wait before the next update. The widget will update on its own as soon as it can."
 msgstr ""
 
-#: includes/class-aivd-admin.php:263
+#: includes/class-aivd-admin.php:290
+msgid "General"
+msgstr ""
+
+#: includes/class-aivd-admin.php:292
+msgid "Integrations"
+msgstr ""
+
+#: includes/class-aivd-admin.php:305
+#: includes/class-aivd-workspace.php:265
+msgid "Sections"
+msgstr ""
+
+#: includes/class-aivd-admin.php:309
+#: includes/class-aivd-widget.php:80
+msgid "Open the overview"
+msgstr ""
+
+#: includes/class-aivd-admin.php:332
+msgid "The local analysis works on your own site, without an account and without sending your texts to anyone."
+msgstr ""
+
+#: includes/class-aivd-admin.php:338
+#: includes/class-aivd-admin.php:341
+msgid "Who sees the widget"
+msgstr ""
+
+#: includes/class-aivd-admin.php:342
+msgid "Administrators"
+msgstr ""
+
+#: includes/class-aivd-admin.php:343
+msgid "Editors and administrators"
+msgstr ""
+
+#: includes/class-aivd-admin.php:344
+msgid "Also for the overview, the column and the box in the editor. Editors only see content they can edit, and never the settings or the key."
+msgstr ""
+
+#: includes/class-aivd-admin.php:349
+#: includes/class-aivd-admin.php:352
+msgid "Content to analyse"
+msgstr ""
+
+#: includes/class-aivd-admin.php:356
+msgid "Only published, public content without a password. After changing this, analyse your content again."
+msgstr ""
+
+#: includes/class-aivd-admin.php:361
+msgid "Lists of content"
+msgstr ""
+
+#: includes/class-aivd-admin.php:362
+msgid "Show the “Editorial review” column"
+msgstr ""
+
+#: includes/class-aivd-admin.php:365
+msgid "Save general settings"
+msgstr ""
+
+#: includes/class-aivd-admin.php:375
+msgid "Optional links to other tools, added by separate add-ons and off by default. The scripts can always be prepared, copied and downloaded without them."
+msgstr ""
+
+#: includes/class-aivd-admin.php:377
+msgid "No add-on with integrations is active on this site."
+msgstr ""
+
+#: includes/class-aivd-admin.php:387
+msgid "Save integrations"
+msgstr ""
+
+#: includes/class-aivd-admin.php:407
 msgid "See on your Dashboard how ChatGPT, Claude, Perplexity and Google AI mention your brand: Share of Voice, mention rate, sentiment, competitors and the sources they cite. The data comes from your Mencoro project."
 msgstr ""
 
-#: includes/class-aivd-admin.php:274
+#: includes/class-aivd-admin.php:414
 msgid "1. Mencoro API key"
 msgstr ""
 
-#: includes/class-aivd-admin.php:277
+#: includes/class-aivd-admin.php:417
 msgid "API key"
 msgstr ""
 
 #. translators: %s: last four characters of the API key.
-#: includes/class-aivd-admin.php:285
+#: includes/class-aivd-admin.php:425
 #, php-format
 msgid "Defined in wp-config.php with the MENCORO_API_KEY constant (ends in %s)."
 msgstr ""
 
 #. translators: %s: last four characters of the API key.
-#: includes/class-aivd-admin.php:287
+#: includes/class-aivd-admin.php:427
 #, php-format
 msgid "Read from the MENCORO_API_KEY environment variable (ends in %s)."
 msgstr ""
 
 #. translators: %s: last four characters of the API key.
-#: includes/class-aivd-admin.php:298
+#: includes/class-aivd-admin.php:438
 #, php-format
 msgid "A key ending in %s is saved. Leave the field empty to keep it."
 msgstr ""
 
-#: includes/class-aivd-admin.php:301
+#: includes/class-aivd-admin.php:441
 msgid "Remove the saved key"
 msgstr ""
 
 #. translators: %s: link to Mencoro.
-#: includes/class-aivd-admin.php:307
+#: includes/class-aivd-admin.php:447
 #, php-format
 msgid "Create a key in your %s account, under API keys in the user menu. The \"read\" capability is enough: the plugin never changes anything in Mencoro."
 msgstr ""
 
-#: includes/class-aivd-admin.php:313
+#: includes/class-aivd-admin.php:453
 msgid "Tip: on shared or client sites, define it in wp-config.php instead: define( 'MENCORO_API_KEY', '…' );"
 msgstr ""
 
-#: includes/class-aivd-admin.php:319
+#: includes/class-aivd-admin.php:459
 msgid "2. What to show"
 msgstr ""
 
-#: includes/class-aivd-admin.php:322
+#: includes/class-aivd-admin.php:462
 msgid "Project"
 msgstr ""
 
-#: includes/class-aivd-admin.php:325
+#: includes/class-aivd-admin.php:465
 msgid "Save your API key first to list your projects."
 msgstr ""
 
-#: includes/class-aivd-admin.php:329
+#: includes/class-aivd-admin.php:469
 msgid "This key cannot see any active project yet. Create one in Mencoro and come back."
 msgstr ""
 
-#: includes/class-aivd-admin.php:332
+#: includes/class-aivd-admin.php:472
 msgid "— Choose a project —"
 msgstr ""
 
-#: includes/class-aivd-admin.php:353
-#: includes/class-aivd-admin.php:356
+#: includes/class-aivd-admin.php:493
+#: includes/class-aivd-admin.php:496
 msgid "AI engines"
 msgstr ""
 
-#: includes/class-aivd-admin.php:360
+#: includes/class-aivd-admin.php:500
 msgid "Only the engines your project tracks in Mencoro are used. Google classic results and Shopping are left out on purpose."
 msgstr ""
 
-#: includes/class-aivd-admin.php:365
+#: includes/class-aivd-admin.php:505
 msgid "Default period"
 msgstr ""
 
 #. translators: %d: number of days.
-#: includes/class-aivd-admin.php:372
-#: includes/class-aivd-widget.php:265
+#: includes/class-aivd-admin.php:512
+#: includes/class-aivd-widget.php:292
 #, php-format
 msgid "Last %d day"
 msgid_plural "Last %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-aivd-admin.php:377
+#: includes/class-aivd-admin.php:517
 msgid "Trends compare with the previous period of the same length."
 msgstr ""
 
-#: includes/class-aivd-admin.php:381
-#: includes/class-aivd-admin.php:384
-msgid "Who sees the widget"
-msgstr ""
-
-#: includes/class-aivd-admin.php:385
-msgid "Administrators"
-msgstr ""
-
-#: includes/class-aivd-admin.php:386
-msgid "Editors and administrators"
-msgstr ""
-
-#: includes/class-aivd-admin.php:387
-msgid "Handy for agencies: let the client's editors see their AI visibility without access to the settings or the key."
-msgstr ""
-
-#: includes/class-aivd-admin.php:393
+#: includes/class-aivd-admin.php:522
 msgid "Save and check connection"
 msgstr ""
 
-#: includes/class-aivd-admin.php:402
+#: includes/class-aivd-admin.php:531
 msgid "External service and privacy"
 msgstr ""
 
 #. translators: %s: API host name.
-#: includes/class-aivd-admin.php:408
+#: includes/class-aivd-admin.php:537
 #, php-format
 msgid "This plugin shows data from Mencoro, an external service. It only talks to %s, with your key and in read-only mode, and only from the admin."
 msgstr ""
 
-#: includes/class-aivd-admin.php:414
+#: includes/class-aivd-admin.php:543
 msgid "What is sent: your API key (in a request header), the organization and project chosen, the period and the AI engines. Nothing about your site, its content, its users or its visitors."
 msgstr ""
 
-#: includes/class-aivd-admin.php:415
+#: includes/class-aivd-admin.php:544
 msgid "When: when you save this screen, when you open it to list your projects, when the Dashboard data is out of date (every 6 hours by default) and when someone clicks Refresh."
 msgstr ""
 
-#: includes/class-aivd-admin.php:416
+#: includes/class-aivd-admin.php:545
 msgid "What is stored here: these settings and the last figures received, never your visitors' data. Deleting the plugin removes all of it."
 msgstr ""
 
-#: includes/class-aivd-admin.php:417
+#: includes/class-aivd-admin.php:546
 msgid "Nothing is added to the front end, no external scripts are loaded and no usage data is collected."
 msgstr ""
 
 #. translators: %s: link to the Mencoro legal page.
-#: includes/class-aivd-admin.php:423
+#: includes/class-aivd-admin.php:552
 #, php-format
 msgid "Mencoro terms of use and privacy policy: %s. This plugin is independent and is not made by Mencoro."
 msgstr ""
 
-#: includes/class-aivd-admin.php:440
+#: includes/class-aivd-admin.php:568
 msgid "Up to date"
 msgstr ""
 
-#: includes/class-aivd-admin.php:441
+#: includes/class-aivd-admin.php:569
 msgid "Up to date, some sections missing"
 msgstr ""
 
-#: includes/class-aivd-admin.php:442
+#: includes/class-aivd-admin.php:570
 msgid "Connected, no data in this period yet"
 msgstr ""
 
-#: includes/class-aivd-admin.php:443
+#: includes/class-aivd-admin.php:571
 msgid "Out of date, update pending"
 msgstr ""
 
-#: includes/class-aivd-admin.php:444
+#: includes/class-aivd-admin.php:572
 msgid "Fetching"
 msgstr ""
 
-#: includes/class-aivd-admin.php:445
+#: includes/class-aivd-admin.php:573
 msgid "Not updated yet"
 msgstr ""
 
-#: includes/class-aivd-admin.php:449
+#: includes/class-aivd-admin.php:577
+#: includes/class-aivd-workspace.php:521
 msgid "Status"
 msgstr ""
 
-#: includes/class-aivd-admin.php:450
+#: includes/class-aivd-admin.php:578
 msgid "Last update"
 msgstr ""
 
-#: includes/class-aivd-admin.php:450
+#: includes/class-aivd-admin.php:578
 msgid "Never"
 msgstr ""
 
-#: includes/class-aivd-admin.php:453
+#: includes/class-aivd-admin.php:581
 msgid "Last error"
 msgstr ""
 
-#: includes/class-aivd-admin.php:456
+#: includes/class-aivd-admin.php:584
 msgid "Next automatic attempt"
 msgstr ""
 
-#: includes/class-aivd-admin.php:458
+#: includes/class-aivd-admin.php:586
 msgid "Background updates"
 msgstr ""
 
-#: includes/class-aivd-admin.php:459
+#: includes/class-aivd-admin.php:587
 msgid "WP-Cron is disabled on this site: updates run when your server calls wp-cron.php, or when someone clicks Refresh."
 msgstr ""
 
-#: includes/class-aivd-admin.php:460
+#: includes/class-aivd-admin.php:588
 msgid "Handled by WP-Cron. The Dashboard never waits for Mencoro when it has data to show."
 msgstr ""
 
-#: includes/class-aivd-admin.php:461
+#: includes/class-aivd-admin.php:589
 msgid "Plugin version"
 msgstr ""
 
-#: includes/class-aivd-admin.php:463
+#: includes/class-aivd-admin.php:591
 msgid "Connection status"
 msgstr ""
 
@@ -357,6 +419,220 @@ msgstr ""
 msgid "Mencoro answered with an error (HTTP %d)."
 msgstr ""
 
+#: includes/class-aivd-audit.php:349
+msgid "Opening paragraph"
+msgstr ""
+
+#: includes/class-aivd-audit.php:350
+msgid "Structure"
+msgstr ""
+
+#: includes/class-aivd-audit.php:351
+msgid "Internal links"
+msgstr ""
+
+#: includes/class-aivd-audit.php:352
+msgid "Sources of the figures"
+msgstr ""
+
+#: includes/class-aivd-audit.php:353
+msgid "Last review"
+msgstr ""
+
+#: includes/class-aivd-audit.php:354
+msgid "Video script (optional)"
+msgstr ""
+
+#: includes/class-aivd-audit.php:355
+msgid "Image carousel (optional)"
+msgstr ""
+
+#: includes/class-aivd-audit.php:367
+msgid "Passed"
+msgstr ""
+
+#: includes/class-aivd-audit.php:368
+msgid "To review"
+msgstr ""
+
+#: includes/class-aivd-audit.php:369
+msgid "Does not apply"
+msgstr ""
+
+#: includes/class-aivd-audit.php:370
+msgid "Not verifiable"
+msgstr ""
+
+#: includes/class-aivd-audit.php:371
+msgid "Optional idea"
+msgstr ""
+
+#: includes/class-aivd-audit.php:372
+msgid "No suggestion"
+msgstr ""
+
+#: includes/class-aivd-audit.php:385
+msgid "Check whether the opening answers the reader's question early on."
+msgstr ""
+
+#: includes/class-aivd-audit.php:386
+msgid "Organise the sections with H2 headings and no skipped levels."
+msgstr ""
+
+#: includes/class-aivd-audit.php:387
+msgid "Consider linking to a related page of your site."
+msgstr ""
+
+#: includes/class-aivd-audit.php:388
+msgid "Check where the figures come from and consider linking to the source."
+msgstr ""
+
+#: includes/class-aivd-audit.php:389
+msgid "Check that it is still current. Being old does not make it wrong."
+msgstr ""
+
+#: includes/class-aivd-audit.php:390
+msgid "Prepare a 30-second script."
+msgstr ""
+
+#: includes/class-aivd-audit.php:391
+msgid "Prepare a carousel, after checking the rights of the images."
+msgstr ""
+
+#: includes/class-aivd-audit.php:407
+msgid "Not verifiable: this server lacks the PHP DOM extension."
+msgstr ""
+
+#. translators: %s: names of blocks or shortcodes.
+#: includes/class-aivd-audit.php:410
+#, php-format
+msgid "Not verifiable in the saved content: part of it only exists once rendered (%s)."
+msgstr ""
+
+#: includes/class-aivd-audit.php:412
+msgid "There is no text in the saved content."
+msgstr ""
+
+#. translators: %s: number of words.
+#: includes/class-aivd-audit.php:415
+#, php-format
+msgid "Only checked in content of %s words or more."
+msgstr ""
+
+#: includes/class-aivd-audit.php:417
+msgid "There is no paragraph before the first section."
+msgstr ""
+
+#. translators: %s: number of words.
+#: includes/class-aivd-audit.php:420
+#, php-format
+msgid "The first paragraph has %s word (reference: 15 to 90)."
+msgid_plural "The first paragraph has %s words (reference: 15 to 90)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aivd-audit.php:423
+msgid "It has 600 words or more and no H2 heading."
+msgstr ""
+
+#: includes/class-aivd-audit.php:425
+msgid "It has 600 words or more and only one H2 heading."
+msgstr ""
+
+#. translators: 1: heading level, 2: text of the heading.
+#: includes/class-aivd-audit.php:429
+#, php-format
+msgid "The first heading is an H%1$d instead of an H2: “%2$s”."
+msgstr ""
+
+#. translators: 1: heading level, 2: next heading level, 3: text of the heading.
+#: includes/class-aivd-audit.php:432
+#, php-format
+msgid "It jumps from H%1$d to H%2$d at “%3$s”."
+msgstr ""
+
+#. translators: %s: number of headings.
+#: includes/class-aivd-audit.php:435
+#, php-format
+msgid "%s H2 headings and no skipped levels."
+msgstr ""
+
+#: includes/class-aivd-audit.php:437
+msgid "No link to another page of your site was found in the text."
+msgstr ""
+
+#. translators: %s: number of links.
+#: includes/class-aivd-audit.php:440
+#, php-format
+msgid "%s link to another page of your site."
+msgid_plural "%s links to other pages of your site."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aivd-audit.php:442
+msgid "No percentages or amounts of money were found."
+msgstr ""
+
+#. translators: %s: figure found in the text.
+#: includes/class-aivd-audit.php:445
+#, php-format
+msgid "It gives figures (“%s”) and has no external link."
+msgstr ""
+
+#. translators: 1: figure found in the text, 2: number of links.
+#: includes/class-aivd-audit.php:448
+#, php-format
+msgid "It gives figures (“%1$s”) and has %2$s external link. That does not prove the figure."
+msgid_plural "It gives figures (“%1$s”) and has %2$s external links. That does not prove the figures."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: time, e.g. "2 years".
+#: includes/class-aivd-audit.php:451
+#, php-format
+msgid "Last modified %s ago."
+msgstr ""
+
+#: includes/class-aivd-audit.php:453
+msgid "It already includes video or audio."
+msgstr ""
+
+#: includes/class-aivd-audit.php:455
+msgid "It has fewer than three steps or sections."
+msgstr ""
+
+#. translators: %s: number of sections.
+#: includes/class-aivd-audit.php:458
+#, php-format
+msgid "It has %s sections and no detectable video."
+msgstr ""
+
+#. translators: %s: number of steps.
+#: includes/class-aivd-audit.php:461
+#, php-format
+msgid "It has %s steps and no detectable video."
+msgstr ""
+
+#. translators: %s: number of images.
+#: includes/class-aivd-audit.php:464
+#, php-format
+msgid "%s image hosted on your site was found in the text."
+msgid_plural "%s images hosted on your site were found in the text."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aivd-audit.php:478
+msgid "No checks could be evaluated"
+msgstr ""
+
+#. translators: 1: checks passed, 2: checks that apply.
+#: includes/class-aivd-audit.php:481
+#, php-format
+msgid "%1$d of %2$d check passed"
+msgid_plural "%1$d of %2$d checks passed"
+msgstr[0] ""
+msgstr[1] ""
+
 #: includes/class-aivd-data.php:80
 msgid "An update is already running. Reload the page in a few seconds."
 msgstr ""
@@ -374,228 +650,745 @@ msgstr ""
 msgid "Competitor"
 msgstr ""
 
-#: includes/class-aivd-widget.php:34
+#: includes/class-aivd-editor.php:55
+#: includes/class-aivd-editor.php:102
+msgid "Editorial review"
+msgstr ""
+
+#: includes/class-aivd-editor.php:80
+msgid "Not available"
+msgstr ""
+
+#: includes/class-aivd-editor.php:82
+msgid "Not analysed"
+msgstr ""
+
+#: includes/class-aivd-editor.php:84
+#: includes/class-aivd-workspace.php:504
+msgid "Waiting to be analysed"
+msgstr ""
+
+#: includes/class-aivd-editor.php:141
+msgid "The review is available when the content is published, public and without a password."
+msgstr ""
+
+#: includes/class-aivd-editor.php:148
+msgid "Not analysed yet."
+msgstr ""
+
+#: includes/class-aivd-editor.php:150
+msgid "The saved content changed after the last analysis. Recalculate it."
+msgstr ""
+
+#. translators: %s: date and time.
+#: includes/class-aivd-editor.php:157
+#, php-format
+msgid "Saved version, analysed on %s."
+msgstr ""
+
+#: includes/class-aivd-editor.php:175
+msgid "Recalculate"
+msgstr ""
+
+#: includes/class-aivd-editor.php:175
+msgid "Analyse"
+msgstr ""
+
+#: includes/class-aivd-editor.php:176
+#: includes/class-aivd-workspace.php:258
+#: includes/class-aivd-workspace.php:631
+msgid "Repurpose"
+msgstr ""
+
+#: includes/class-aivd-help.php:20
+msgid "How to start"
+msgstr ""
+
+#: includes/class-aivd-help.php:21
+msgid "In Overview, an administrator clicks “Analyse my content”. The first results appear with the first batch, of up to 25 posts, and the rest advance while the screen is open. You can cancel and continue later."
+msgstr ""
+
+#: includes/class-aivd-help.php:22
+msgid "Review up to three posts. For each one you see why it is there, and you can edit it, prepare a script, snooze it for 7 days or mark it as reviewed."
+msgstr ""
+
+#: includes/class-aivd-help.php:23
+msgid "In Repurpose, choose a post and a format, edit the text and copy or download it. The plugin never publishes or changes your articles."
+msgstr ""
+
+#: includes/class-aivd-help.php:25
+msgid "How to read the signals"
+msgstr ""
+
+#: includes/class-aivd-help.php:26
+msgid "Each check looks at something that can be seen in the saved content. The limits are practical guides of this plugin, not official criteria of any search engine or AI."
+msgstr ""
+
+#: includes/class-aivd-help.php:27
+msgid "“X of Y checks passed” only counts the ones that apply. Those that do not apply or cannot be verified are left out. It is not a score of quality or visibility."
+msgstr ""
+
+#: includes/class-aivd-help.php:28
+msgid "“Not verifiable” means that part of the content comes from a shortcode or dynamic block that only exists once the page is rendered. The plugin does not run them."
+msgstr ""
+
+#: includes/class-aivd-help.php:29
+msgid "Words are counted by spaces, so in languages written without them, such as Chinese or Japanese, checks that depend on length may not apply."
+msgstr ""
+
+#: includes/class-aivd-help.php:31
+msgid "How the order is decided"
+msgstr ""
+
+#: includes/class-aivd-help.php:32
+msgid "3 points for structure or sources, 2 for the opening paragraph or internal links and 1 for a pending review. The points add up."
+msgstr ""
+
+#: includes/class-aivd-help.php:33
+msgid "With the same points, content with more optional ideas (video, carousel) goes first, then the one modified longest ago, then the lowest ID."
+msgstr ""
+
+#: includes/class-aivd-help.php:34
+msgid "Traffic, sales and citations are not used. The three posts of the week show different reasons when they can."
+msgstr ""
+
+#: includes/class-aivd-help.php:35
+msgid "What you snooze or mark as reviewed only affects you. It comes back if the content changes or a new signal appears."
+msgstr ""
+
+#: includes/class-aivd-help.php:37
+msgid "Four different things"
+msgstr ""
+
+#: includes/class-aivd-help.php:38
+msgid "Editorial observations: what this plugin sees in your saved content. They need no account."
+msgstr ""
+
+#: includes/class-aivd-help.php:39
+msgid "Mentions and citations: what Mencoro finds in the AI answers it monitors, if you connect it. Citations are counted per domain, so they do not tell which of your articles was cited."
+msgstr ""
+
+#: includes/class-aivd-help.php:40
+msgid "Visits from people who come from an AI: this version does not measure them."
+msgstr ""
+
+#: includes/class-aivd-help.php:41
+msgid "Requests from AI bots: this version does not measure them."
+msgstr ""
+
+#: includes/class-aivd-help.php:43
+msgid "What data is processed"
+msgstr ""
+
+#: includes/class-aivd-help.php:44
+msgid "The analysis and the scripts are made on your own server. Your texts are not sent to anyone, not even to Mencoro."
+msgstr ""
+
+#: includes/class-aivd-help.php:45
+msgid "For each post the plugin stores the result of the checks, short evidence and a fingerprint of the content, never a copy of the article. It also stores your decisions."
+msgstr ""
+
+#: includes/class-aivd-help.php:46
+msgid "Drafts, private content and content with a password are not analysed. If something stops being public, its result is deleted."
+msgstr ""
+
+#: includes/class-aivd-help.php:47
+msgid "Deactivating the plugin keeps the data; deleting it removes all of it."
+msgstr ""
+
+#: includes/class-aivd-help.php:49
+msgid "How to disconnect"
+msgstr ""
+
+#: includes/class-aivd-help.php:50
+msgid "Mencoro: Settings → AI Visibility → Mencoro, tick “Remove the saved key” and save. If the key is in wp-config.php or in the environment, remove it there."
+msgstr ""
+
+#: includes/class-aivd-help.php:51
+msgid "Other tools: Settings → AI Visibility → Integrations, untick them and save. Each section is saved on its own, so this does not touch Mencoro."
+msgstr ""
+
+#: includes/class-aivd-help.php:52
+msgid "The local analysis keeps working without any of them."
+msgstr ""
+
+#: includes/class-aivd-help.php:65
+msgid "The checks"
+msgstr ""
+
+#: includes/class-aivd-help.php:67
+msgid "The first paragraph, before the first section, has 15 to 90 words. It does not judge whether it answers the question."
+msgstr ""
+
+#: includes/class-aivd-help.php:68
+msgid "From 600 words: at least two H2 headings and no skipped levels."
+msgstr ""
+
+#: includes/class-aivd-help.php:69
+msgid "From 400 words: some link in the text to another page of your site."
+msgstr ""
+
+#: includes/class-aivd-help.php:70
+msgid "If there are percentages or amounts of money: some external link. Having one does not prove the figure."
+msgstr ""
+
+#: includes/class-aivd-help.php:71
+msgid "Modified in the last 365 days. An older article is not necessarily wrong."
+msgstr ""
+
+#: includes/class-aivd-help.php:72
+msgid "Three or more steps or sections and no detectable video or audio. It never lowers the result."
+msgstr ""
+
+#: includes/class-aivd-help.php:73
+msgid "Five or more images hosted on your site. It never lowers the result, and does not assume that you own the rights."
+msgstr ""
+
+#: includes/class-aivd-integrations.php:100
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:64
+msgid "30-second vertical video"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:65
+msgid "Explainer video"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:66
+msgid "Five-slide carousel"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:67
+msgid "Newsletter"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:68
+msgid "Social post"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:79
+msgid "Explain the topic"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:80
+msgid "Bring readers to the full article"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:81
+msgid "Show experience"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:82
+msgid "Encourage readers to contact or subscribe"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:93
+msgid "Friendly"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:94
+#: includes/class-aivd-widget.php:530
+msgid "Neutral"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:95
+msgid "Technical"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:115
+msgid "Outline"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:174
+msgid "(no title)"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:239
+msgid "the article has no more sections: add an idea or remove this part"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:242
+msgid "explain this section in one sentence"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:260
+msgid "one sentence that presents the topic"
+msgstr ""
+
+#. translators: %s: title of the post.
+#: includes/class-aivd-repurpose.php:271
+#, php-format
+msgid "Sum up the main idea of “%s” in one sentence."
+msgstr ""
+
+#. translators: %s: title of the post.
+#: includes/class-aivd-repurpose.php:273
+#, php-format
+msgid "Invite people to read “%s” in full on your site."
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:274
+msgid "a real experience or case of yours on this topic"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:275
+msgid "the specific action and how to take it: contact, subscription…"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:288
+msgid "Length: 30 s. Vertical, 9:16. About 75 words of voice-over in total."
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:290
+msgid "Opening"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:291
+#: includes/class-aivd-repurpose.php:298
+#: includes/class-aivd-repurpose.php:321
+#: includes/class-aivd-repurpose.php:331
+msgid "On-screen text"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:292
+#: includes/class-aivd-repurpose.php:299
+#: includes/class-aivd-repurpose.php:304
+#: includes/class-aivd-repurpose.php:324
+#: includes/class-aivd-repurpose.php:332
+#: includes/class-aivd-repurpose.php:338
+msgid "Voice"
+msgstr ""
+
+#. translators: %d: number.
+#: includes/class-aivd-repurpose.php:297
+#, php-format
+msgid "Demonstration %d"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:300
+#: includes/class-aivd-repurpose.php:333
+msgid "Shot"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:303
+#: includes/class-aivd-repurpose.php:337
+#: includes/class-aivd-repurpose.php:362
+#: includes/class-aivd-repurpose.php:391
+#: includes/class-aivd-repurpose.php:407
+msgid "Closing"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:318
+msgid "Length: about 90 s. Horizontal, 16:9."
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:320
+msgid "Question"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:323
+msgid "Context"
+msgstr ""
+
+#. translators: %d: number.
+#: includes/class-aivd-repurpose.php:330
+#, php-format
+msgid "Point %d"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:349
+msgid "Cover"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:350
+#: includes/class-aivd-repurpose.php:357
+#: includes/class-aivd-workspace.php:543
+msgid "Title"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:351
+msgid "Subtitle"
+msgstr ""
+
+#. translators: %d: number.
+#: includes/class-aivd-repurpose.php:356
+#, php-format
+msgid "Idea %d"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:358
+#: includes/class-aivd-repurpose.php:363
+msgid "Text"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:359
+msgid "Image"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:375
+msgid "Subject, option A"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:376
+msgid "Subject, option B"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:377
+msgid "Preview text"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:379
+msgid "Greeting"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:379
+msgid "your usual greeting"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:392
+#: includes/class-aivd-repurpose.php:409
+msgid "Link"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:408
+msgid "Question for the comments"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:408
+msgid "a question your readers can answer from experience"
+msgstr ""
+
+#. translators: %s: alternative text of an image.
+#: includes/class-aivd-repurpose.php:422
+#, php-format
+msgid "image from the article: “%s”"
+msgstr ""
+
+#. translators: %d: position of the image in the article.
+#: includes/class-aivd-repurpose.php:426
+#, php-format
+msgid "image %d of the article (it has no alternative text)"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:428
+msgid "your own image that shows this"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:441
+msgid "Instructions for an assistant"
+msgstr ""
+
+#. translators: %s: format, e.g. "Newsletter".
+#: includes/class-aivd-repurpose.php:443
+#, php-format
+msgid "Turn the outline above into this format: %s."
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:444
+#: includes/class-aivd-workspace.php:667
+msgid "Audience"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:444
+msgid "who it is for"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:445
+#: includes/class-aivd-workspace.php:668
+msgid "Goal"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:446
+#: includes/class-aivd-workspace.php:669
+msgid "Tone"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:447
+msgid "Use only the information in the outline. Do not add figures, quotes, sources or results."
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:448
+msgid "Keep the order and the length of each part."
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:449
+msgid "Leave the parts in square brackets as they are: a person will fill them in."
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:450
+msgid "Write in the language of the article."
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:460
+msgid "Facts to check"
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:475
+msgid "No sentences with figures were found. Check the claims anyway."
+msgstr ""
+
+#. translators: %d: number of sentences.
+#: includes/class-aivd-repurpose.php:478
+#, php-format
+msgid "There are %d more sentences with figures in the article."
+msgstr ""
+
+#. translators: %s: date.
+#: includes/class-aivd-repurpose.php:482
+#, php-format
+msgid "The article was last modified on %s: check that it is still current."
+msgstr ""
+
+#: includes/class-aivd-repurpose.php:486
+msgid "Check that you have the rights to reuse the images in this format."
+msgstr ""
+
+#. translators: %s: names of blocks or shortcodes.
+#: includes/class-aivd-repurpose.php:490
+#, php-format
+msgid "Part of the article only exists once rendered and is not included here: %s."
+msgstr ""
+
+#. translators: %s: what is missing. Keep the square brackets.
+#: includes/class-aivd-repurpose.php:524
+#, php-format
+msgid "[TO FILL IN: %s]"
+msgstr ""
+
+#: includes/class-aivd-widget.php:35
 msgid "AI visibility"
 msgstr ""
 
+#: includes/class-aivd-widget.php:57
+msgid "Your content: what to review this week"
+msgstr ""
+
+#: includes/class-aivd-widget.php:60
+#: includes/class-aivd-workspace.php:313
+msgid "What to review this week"
+msgstr ""
+
 #: includes/class-aivd-widget.php:80
+msgid "Observations about your saved content, not about AI answers."
+msgstr ""
+
+#: includes/class-aivd-widget.php:107
 msgid "This project does not track any of the AI engines chosen in the settings. Tick other engines in Settings → AI Visibility."
 msgstr ""
 
-#: includes/class-aivd-widget.php:81
+#: includes/class-aivd-widget.php:108
 msgid "This Mencoro project does not track any AI engine yet (ChatGPT, Claude, Perplexity or Google AI). Add them to its tracked queries to see data here."
 msgstr ""
 
-#: includes/class-aivd-widget.php:89
+#: includes/class-aivd-widget.php:116
 msgid "No AI answers were checked in this period yet, so there is nothing to measure. Mencoro checks most queries once a day: come back tomorrow or choose a longer period."
 msgstr ""
 
-#: includes/class-aivd-widget.php:96
+#: includes/class-aivd-widget.php:123
 msgid "Mencoro is recalculating part of this period: figures may still change slightly."
 msgstr ""
 
-#: includes/class-aivd-widget.php:120
+#: includes/class-aivd-widget.php:147
 msgid "Your data is on its way from Mencoro."
 msgstr ""
 
-#: includes/class-aivd-widget.php:121
+#: includes/class-aivd-widget.php:148
 msgid "Reload in a few seconds"
 msgstr ""
 
 #. translators: %s: time until the next attempt, e.g. "5 mins".
-#: includes/class-aivd-widget.php:132
-#: includes/class-aivd-widget.php:164
+#: includes/class-aivd-widget.php:159
+#: includes/class-aivd-widget.php:191
 #, php-format
 msgid "Next automatic attempt in %s."
 msgstr ""
 
-#: includes/class-aivd-widget.php:138
+#: includes/class-aivd-widget.php:165
 msgid "Try again"
 msgstr ""
 
-#: includes/class-aivd-widget.php:140
-#: includes/class-aivd-widget.php:668
-#: trailseo-ai-visibility.php:50
+#: includes/class-aivd-widget.php:167
+#: includes/class-aivd-widget.php:695
+#: includes/class-aivd-workspace.php:270
+#: trailseo-ai-visibility.php:67
 msgid "Settings"
 msgstr ""
 
 #. translators: %s: age of the data, e.g. "8 hours".
-#: includes/class-aivd-widget.php:156
+#: includes/class-aivd-widget.php:183
 #, php-format
 msgid "Last data available, from %s ago."
 msgstr ""
 
-#: includes/class-aivd-widget.php:168
+#: includes/class-aivd-widget.php:195
 msgid "Automatic updates do not seem to run on this site (WP-Cron). Use Refresh to update now."
 msgstr ""
 
-#: includes/class-aivd-widget.php:170
+#: includes/class-aivd-widget.php:197
 msgid "An update is running in the background: reload the Dashboard in a minute to see it."
 msgstr ""
 
-#: includes/class-aivd-widget.php:173
+#: includes/class-aivd-widget.php:200
 msgid "Refresh now"
 msgstr ""
 
-#: includes/class-aivd-widget.php:179
+#: includes/class-aivd-widget.php:206
 msgid "Some sections could not be loaded this time. They will be retried on the next update."
 msgstr ""
 
 #. translators: 1: number of tracked queries, 2: list of AI engines, 3: first day, 4: last day.
-#: includes/class-aivd-widget.php:208
+#: includes/class-aivd-widget.php:235
 #, php-format
 msgid "Based on %1$s tracked query on %2$s, %3$s – %4$s (UTC). The figures describe how these engines answer your tracked queries, not every search."
 msgid_plural "Based on %1$s tracked queries on %2$s, %3$s – %4$s (UTC). The figures describe how these engines answer your tracked queries, not every search."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-aivd-widget.php:227
+#: includes/class-aivd-widget.php:254
 msgid "How do ChatGPT, Claude, Perplexity and Google AI talk about your brand?"
 msgstr ""
 
-#: includes/class-aivd-widget.php:228
-msgid "Connect your Mencoro project to see your Share of Voice, mention rate, sentiment, competitors and the sources AI answers cite, right here."
+#: includes/class-aivd-widget.php:255
+msgid "Optional: connect your Mencoro project to see your Share of Voice, mention rate, sentiment, competitors and the sources AI answers cite, right here."
 msgstr ""
 
-#: includes/class-aivd-widget.php:230
+#: includes/class-aivd-widget.php:257
 msgid "Connect Mencoro"
 msgstr ""
 
-#: includes/class-aivd-widget.php:232
+#: includes/class-aivd-widget.php:259
 msgid "Ask an administrator to connect it in Settings → AI Visibility."
 msgstr ""
 
-#: includes/class-aivd-widget.php:259
+#: includes/class-aivd-widget.php:286
 msgid "Period"
 msgstr ""
 
 #. translators: %d: number of days, shown on a compact period switch, e.g. "28 d".
-#: includes/class-aivd-widget.php:263
+#: includes/class-aivd-widget.php:290
 #, php-format
 msgid "%d d"
 msgstr ""
 
-#: includes/class-aivd-widget.php:286
-#: includes/class-aivd-widget.php:638
+#: includes/class-aivd-widget.php:313
+#: includes/class-aivd-widget.php:665
 msgid "Share of Voice"
 msgstr ""
 
-#: includes/class-aivd-widget.php:291
+#: includes/class-aivd-widget.php:318
 msgid "Your share of the brand mentions in AI answers, against the competitors you track."
 msgstr ""
 
-#: includes/class-aivd-widget.php:294
-#: includes/class-aivd-widget.php:639
+#: includes/class-aivd-widget.php:321
+#: includes/class-aivd-widget.php:666
 msgid "Mention rate"
 msgstr ""
 
 #. translators: 1: queries with a mention, 2: tracked queries.
-#: includes/class-aivd-widget.php:300
+#: includes/class-aivd-widget.php:327
 #, php-format
 msgid "Share of AI checks where your brand appears. %1$d of %2$d tracked queries mention you."
 msgstr ""
 
-#: includes/class-aivd-widget.php:303
-#: includes/class-aivd-widget.php:640
+#: includes/class-aivd-widget.php:330
+#: includes/class-aivd-widget.php:667
 msgid "Average position"
 msgstr ""
 
-#: includes/class-aivd-widget.php:308
+#: includes/class-aivd-widget.php:335
 msgid "Where your brand appears inside the answer, on average. Lower is better."
 msgstr ""
 
-#: includes/class-aivd-widget.php:311
-#: includes/class-aivd-widget.php:641
+#: includes/class-aivd-widget.php:338
+#: includes/class-aivd-widget.php:668
 msgid "Positivity"
 msgstr ""
 
-#: includes/class-aivd-widget.php:316
+#: includes/class-aivd-widget.php:343
 msgid "Tone of the mentions, from 0 (negative) to 100 (positive)."
 msgstr ""
 
-#: includes/class-aivd-widget.php:340
+#: includes/class-aivd-widget.php:367
 msgid "no previous period"
 msgstr ""
 
-#: includes/class-aivd-widget.php:345
-#: includes/class-aivd-widget.php:642
+#: includes/class-aivd-widget.php:372
+#: includes/class-aivd-widget.php:669
 msgid "pp"
 msgstr ""
 
-#: includes/class-aivd-widget.php:348
+#: includes/class-aivd-widget.php:375
 msgid "no change"
 msgstr ""
 
 #. translators: %s: amount, e.g. "2.1 pp".
-#: includes/class-aivd-widget.php:354
+#: includes/class-aivd-widget.php:381
 #, php-format
 msgid "Improved by %s against the previous period"
 msgstr ""
 
 #. translators: %s: amount, e.g. "2.1 pp".
-#: includes/class-aivd-widget.php:358
+#: includes/class-aivd-widget.php:385
 #, php-format
 msgid "Worse by %s against the previous period"
 msgstr ""
 
-#: includes/class-aivd-widget.php:370
+#: includes/class-aivd-widget.php:397
 msgid "Share of Voice over time"
 msgstr ""
 
-#: includes/class-aivd-widget.php:385
+#: includes/class-aivd-widget.php:412
 msgid "Not enough days with data to draw a trend yet."
 msgstr ""
 
 #. translators: 1: first value, 2: last value, 3: highest value.
-#: includes/class-aivd-widget.php:427
+#: includes/class-aivd-widget.php:454
 #, php-format
 msgid "Share of Voice went from %1$s to %2$s in this period, with a high of %3$s."
 msgstr ""
 
-#: includes/class-aivd-widget.php:471
+#: includes/class-aivd-widget.php:498
 msgid "You and your competitors"
 msgstr ""
 
-#: includes/class-aivd-widget.php:479
+#: includes/class-aivd-widget.php:506
 msgid "you"
 msgstr ""
 
-#: includes/class-aivd-widget.php:502
+#: includes/class-aivd-widget.php:529
 msgid "Positive"
 msgstr ""
 
-#: includes/class-aivd-widget.php:503
-msgid "Neutral"
-msgstr ""
-
-#: includes/class-aivd-widget.php:504
+#: includes/class-aivd-widget.php:531
 msgid "Negative"
 msgstr ""
 
-#: includes/class-aivd-widget.php:508
+#: includes/class-aivd-widget.php:535
 msgid "Tone of the mentions"
 msgstr ""
 
-#: includes/class-aivd-widget.php:531
+#: includes/class-aivd-widget.php:558
 msgid "Sources the AI answers cite"
 msgstr ""
 
-#: includes/class-aivd-widget.php:538
+#: includes/class-aivd-widget.php:565
 msgid "No cited sources in this period."
 msgstr ""
 
 #. translators: 1: sources listed, 2: all sources cited in the period.
-#: includes/class-aivd-widget.php:548
+#: includes/class-aivd-widget.php:575
 #, php-format
 msgid "The %1$s most cited of %2$s sources in this period."
 msgstr ""
 
-#: includes/class-aivd-widget.php:562
+#: includes/class-aivd-widget.php:589
 msgid "your site"
 msgstr ""
 
 #. translators: %s: number of citations.
-#: includes/class-aivd-widget.php:566
+#: includes/class-aivd-widget.php:593
 #, php-format
 msgid "%s citation"
 msgid_plural "%s citations"
@@ -603,69 +1396,380 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of sources listed.
-#: includes/class-aivd-widget.php:574
+#: includes/class-aivd-widget.php:601
 #, php-format
 msgid "Your site is not in this list, which only shows the top %s. That does not mean it is never cited. Look at the pages cited and whether they cover topics where your content adds value."
 msgstr ""
 
-#: includes/class-aivd-widget.php:595
+#: includes/class-aivd-widget.php:622
 msgid "Queries that moved most"
 msgstr ""
 
-#: includes/class-aivd-widget.php:596
+#: includes/class-aivd-widget.php:623
 msgid "Share of Voice against the previous period. Small changes can be noise: AI answers vary from day to day."
 msgstr ""
 
-#: includes/class-aivd-widget.php:598
+#: includes/class-aivd-widget.php:625
 msgid "Gaining"
 msgstr ""
 
-#: includes/class-aivd-widget.php:599
+#: includes/class-aivd-widget.php:626
 msgid "Losing"
 msgstr ""
 
-#: includes/class-aivd-widget.php:617
+#: includes/class-aivd-widget.php:644
 msgid "None in this period."
 msgstr ""
 
-#: includes/class-aivd-widget.php:636
+#: includes/class-aivd-widget.php:663
 msgid "What do these figures mean?"
 msgstr ""
 
-#: includes/class-aivd-widget.php:638
+#: includes/class-aivd-widget.php:665
 msgid "Your share of the brand mentions in AI answers, against the competitors you track in Mencoro. Higher is better."
 msgstr ""
 
-#: includes/class-aivd-widget.php:639
+#: includes/class-aivd-widget.php:666
 msgid "Out of every AI answer checked, how many mention your brand. Higher is better. Mencoro calls it Coverage."
 msgstr ""
 
-#: includes/class-aivd-widget.php:640
+#: includes/class-aivd-widget.php:667
 msgid "Where your brand appears inside the answer when it is mentioned. 1 means first. Lower is better."
 msgstr ""
 
-#: includes/class-aivd-widget.php:641
+#: includes/class-aivd-widget.php:668
 msgid "Tone of the mentions, from 0 (all negative) to 100 (all positive); 50 means they balance out. Mencoro calls it Favorability."
 msgstr ""
 
-#: includes/class-aivd-widget.php:642
+#: includes/class-aivd-widget.php:669
 msgid "Percentage points: the change of a percentage against the previous period of the same length."
 msgstr ""
 
-#: includes/class-aivd-widget.php:643
+#: includes/class-aivd-widget.php:670
 msgid "Sample"
 msgstr ""
 
-#: includes/class-aivd-widget.php:643
+#: includes/class-aivd-widget.php:670
 msgid "Every figure comes from the queries, countries and engines you track in Mencoro. A mention is not a click, a visit or a sale, and a change is a signal to look into, not proof of its cause."
 msgstr ""
 
 #. translators: 1: link to Mencoro, 2: time since the last update, e.g. "2 hours".
-#: includes/class-aivd-widget.php:661
+#: includes/class-aivd-widget.php:688
 #, php-format
 msgid "Data from %1$s · updated %2$s ago"
 msgstr ""
 
-#: includes/class-aivd-widget.php:666
+#: includes/class-aivd-widget.php:693
 msgid "Refresh"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:68
+msgid "Copied."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:69
+msgid "It could not be copied. Select the text and copy it by hand."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:70
+msgid "The analysis has paused. Use Continue to resume it."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:71
+msgid "There are unsaved changes: this result is about the saved version."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:72
+msgid "It could not be updated. Reload the page and try again."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:139
+msgid "A batch is already being analysed. Wait a few seconds and use Continue."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:176
+msgid "Snoozed for 7 days. It comes back earlier if its content changes."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:177
+msgid "Marked as reviewed. It comes back if its content changes."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:178
+msgid "Back in the list of opportunities."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:183
+msgid "It could not be saved: this post has to be analysed again first."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:203
+msgid "There is no text to download, or it is too long."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:241
+msgid "The plugin could not create its tables in the database, so the local analysis is not available. Ask your host to allow WordPress to create tables."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:256
+msgid "Overview"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:257
+#: includes/class-aivd-workspace.php:517
+msgid "Opportunities"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:259
+msgid "Help"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:315
+msgid "Analysis"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:317
+msgid "These are observations about how your saved content is built. They do not measure visibility in AI answers, quality or traffic, and do not promise more citations."
+msgstr ""
+
+#. translators: 1: posts analysed, 2: posts to analyse.
+#: includes/class-aivd-workspace.php:332
+#, php-format
+msgid "%1$s of %2$s analysed."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:333
+msgid "Analysis in progress."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:333
+msgid "Analysis stopped."
+msgstr ""
+
+#. translators: 1: posts analysed, 2: date and time.
+#: includes/class-aivd-workspace.php:337
+#, php-format
+msgid "%1$s post analysed. Finished on %2$s."
+msgid_plural "%1$s posts analysed. Finished on %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aivd-workspace.php:340
+msgid "Your content has not been analysed yet."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:345
+msgid "Progress of the analysis"
+msgstr ""
+
+#. translators: %s: number of posts.
+#: includes/class-aivd-workspace.php:350
+#, php-format
+msgid "%s post could not be analysed; the rest were."
+msgid_plural "%s posts could not be analysed; the rest were."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aivd-workspace.php:355
+msgid "Only an administrator can start or continue the analysis."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:364
+msgid "Continue"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:366
+msgid "Cancel"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:368
+msgid "Start again"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:371
+msgid "Analyse again"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:373
+msgid "Analyse my content"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:409
+msgid "Analyse your published content to see up to three posts worth reviewing, why, and what you can do with them. It runs on your own site: no account, no cost and nothing is sent anywhere."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:411
+msgid "There is no public content to analyse yet. Publish your first post or page, without a password, and analyse it from here."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:413
+msgid "Write a post"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:416
+msgid "Nothing to review among what has been analysed so far."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:418
+msgid "Nothing left to review among the content you can edit."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:422
+msgid "Some content was edited after the analysis. Open the overview to analyse it again."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:436
+msgid "Edit"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:445
+msgid "Prepare script"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:456
+msgid "Reopen"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:458
+msgid "Snooze 7 days"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:459
+msgid "Mark as reviewed"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:501
+msgid "Open"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:502
+msgid "Snoozed"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:503
+msgid "Reviewed"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:505
+msgid "Nothing to suggest"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:507
+msgid "All types"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:511
+msgid "All opportunities"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:519
+msgid "Type"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:520
+msgid "Opportunity"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:522
+msgid "Filter"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:536
+msgid "Your content has not been analysed yet. Start in the Overview tab."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:537
+msgid "There is nothing with these filters."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:543
+#: includes/class-aivd-workspace.php:584
+msgid "Reason"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:543
+#: includes/class-aivd-workspace.php:599
+msgid "Checks"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:543
+#: includes/class-aivd-workspace.php:601
+msgid "Last modified"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:543
+#: includes/class-aivd-workspace.php:603
+msgid "Actions"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:559
+msgid "Back to the beginning"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:562
+msgid "Next"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:586
+msgid "It could not be analysed."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:588
+msgid "Edited after the last analysis."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:590
+msgid "Nothing to suggest."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:638
+msgid "That content is not available: it has to be public, without a password, and you need permission to edit it."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:663
+msgid "Article:"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:663
+msgid "Choose another"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:666
+msgid "Format"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:667
+msgid "e.g. people starting a vegetable garden"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:670
+msgid "Prepare text"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:677
+msgid "Edit it here before copying or downloading it. It is not saved: changing the options above replaces it. Fill in the parts in square brackets."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:679
+msgid "Copy text"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:680
+msgid "Download TXT"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:690
+msgid "Choose a published post to turn it into a script, a carousel, a newsletter or a social post, using its own headings and sentences."
+msgstr ""
+
+#: includes/class-aivd-workspace.php:692
+msgid "Search by title"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:692
+msgid "Search"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:720
+msgid "No public content that you can edit was found."
 msgstr ""
