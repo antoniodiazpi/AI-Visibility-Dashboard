@@ -1,4 +1,4 @@
-/* AI Visibility Dashboard for Mencoro — admin styles. Loaded on the Dashboard and the settings screen only. */
+/* TrailSEO AI Visibility — admin styles. Loaded on the Dashboard, the plugin's own screens and the editors with the review box. */
 
 /*
  * Design tokens (identity guide, light scheme). Contrast checked against
@@ -274,12 +274,107 @@ ol.aivd-list .aivd-list__main { display: block; }
 
 /* Settings screen */
 .aivd-settings .aivd-lead { max-width: 720px; font-size: 14px; }
-.aivd-settings .aivd-check { display: inline-block; margin: 0 16px 6px 0; }
+.aivd-settings .aivd-check { display: inline-block; margin: 0 16px 6px 0 !important; }
 .aivd-settings .aivd-error { color: var(--aivd-danger); }
 .aivd-settings .aivd-privacy { max-width: 720px; color: var(--aivd-muted); }
 .aivd-settings .aivd-privacy ul { margin: 0 0 12px 18px; list-style: disc; }
 .aivd-settings .aivd-status-table { max-width: 720px; margin-bottom: 8px; }
 .aivd-settings .aivd-status-table th { width: 200px; font-weight: 600; }
+
+/* Local summary, work screen and editor box */
+#dashboard-widgets .aivd-local .aivd-h { font-size: 14px; font-weight: 600; }
+.aivd-local { margin: 0 0 14px; }
+.aivd + .aivd-local { margin: 26px 0 0; }
+.aivd-local + .aivd { padding: 14px 0 0; border-top: 1px solid var(--aivd-border); }
+.aivd-work { max-width: 1080px; }
+.aivd-work h2 { margin: 24px 0 8px; font-size: 16px; }
+.aivd-work > .aivd-status { margin: 16px 0 0; }
+.aivd-tabs__settings { display: inline-block; margin: 0 0 0 12px; padding: 9px 0; }
+
+.aivd ol.aivd-tasks { margin: 0 0 10px; padding: 0; list-style: none; counter-reset: aivd-task; }
+.aivd-task {
+	position: relative;
+	margin: 0;
+	padding: 10px 0 10px 34px;
+	border-bottom: 1px solid var(--aivd-border);
+	counter-increment: aivd-task;
+}
+.aivd-task:last-child { border-bottom: 0; }
+.aivd-task::before {
+	content: counter(aivd-task);
+	position: absolute;
+	left: 0;
+	top: 9px;
+	width: 22px;
+	height: 22px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 22px;
+	text-align: center;
+	color: var(--aivd-accent);
+	background: var(--aivd-accent-tint);
+	border-radius: 50%;
+}
+.aivd-task p { margin: 0 0 4px; }
+.aivd-task__title { font-size: 14px; overflow-wrap: anywhere; }
+
+.aivd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+form.aivd-actions { margin: 0 0 10px; }
+.aivd-actions form { display: contents; }
+.aivd-progress { display: block; width: 100%; max-width: 420px; margin: 0 0 10px; accent-color: var(--aivd-accent); }
+
+.aivd-filters,
+.aivd-brief { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; margin: 0 0 16px; }
+.aivd-field { display: flex; flex-direction: column; gap: 3px; }
+.aivd-field span { font-size: 12px; font-weight: 600; }
+.aivd-field input[type="text"] { min-width: 240px; }
+.aivd-text { font-family: Consolas, Monaco, monospace; line-height: 1.55; }
+.aivd-integration {
+	margin: 20px 0 0;
+	padding: 12px 14px;
+	background: var(--aivd-surface);
+	border-left: 3px solid var(--aivd-border);
+}
+.aivd-integration p:last-child { margin: 0; }
+.aivd-table th[scope="row"] { width: 26%; font-weight: 600; overflow-wrap: anywhere; }
+.aivd-reasons { margin: 0; }
+.aivd-reasons li { margin: 0 0 4px; }
+.aivd-picker li { margin: 0 0 8px; }
+.aivd-help { max-width: 760px; font-size: 14px; }
+.aivd-help ul { margin: 0 0 0 18px; list-style: disc; }
+.aivd-help dt { font-weight: 600; }
+.aivd-help dd { margin: 0 0 8px; color: var(--aivd-muted); }
+
+/* Next step of a video script */
+.aivd-next { max-width: 760px; margin: 24px 0 0; padding: 14px 16px; background: var(--aivd-surface); border: 1px solid var(--aivd-border); border-radius: 4px; }
+.aivd-next h3 { margin: 0 0 8px; font-size: 14px; }
+.aivd-next ol { margin: 0 0 8px 18px; }
+.aivd-next li { margin: 0 0 8px; }
+.aivd-next .aivd-note { margin: 0; }
+
+.aivd-links { margin: 36px 0 0; padding: 4px 0 0; border-top: 1px solid var(--aivd-border); }
+.aivd-links__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 28px; margin: 0; }
+.aivd-links__item { display: flex; flex-direction: column; margin: 0; }
+.aivd-links__item h3 { margin: 0 0 4px; font-size: 14px; }
+.aivd-links__item p { margin: 0 0 10px; }
+.aivd-links__item .aivd-actions { margin: auto 0 0; }
+
+.aivd-rules { margin: 0 0 10px; }
+.aivd-rule { margin: 0; padding: 7px 0; font-size: 12px; border-bottom: 1px solid var(--aivd-border); overflow-wrap: anywhere; }
+.aivd-rule__state { color: var(--aivd-muted); }
+.aivd-rule--pass .aivd-rule__state { color: var(--aivd-positive); }
+.aivd-rule--fail .aivd-rule__state { color: var(--aivd-warning); font-weight: 600; }
+
+@media screen and (max-width: 782px) {
+	.aivd-table thead { display: none; }
+	.aivd-table tr { display: block; padding: 8px 0; }
+	.aivd-table th[scope="row"],
+	.aivd-table td { display: block; width: auto; padding: 4px 10px; }
+	.aivd-table td::before { content: attr(data-label); display: block; font-size: 11px; color: var(--aivd-muted); }
+	.aivd-field,
+	.aivd-field input[type="text"],
+	.aivd-field select { width: 100%; max-width: none; }
+}
 
 /* Windows high contrast and other forced-colour modes: keep bars visible. */
 @media (forced-colors: active) {

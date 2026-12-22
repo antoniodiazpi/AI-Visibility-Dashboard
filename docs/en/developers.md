@@ -6,7 +6,7 @@ How the plugin is built, how to extend it and how to contribute.
 
 ## Architecture
 
-No build step, no runtime dependencies, no JavaScript. PHP 7.4+, WordPress 6.5+. Composer is only used for development tools (PHPCS, PHPUnit).
+No build step, no runtime dependencies, one small optional script. PHP 7.4+, WordPress 6.5+. Composer is only used for development tools (PHPCS, PHPUnit).
 
 ```
 trailseo-ai-visibility/
@@ -77,6 +77,21 @@ Backoff after an error: `Retry-After` for 429 (manual refresh included), 15 min 
 
 Saving the settings bumps `aivd_cache_version` (project list) and deletes every snapshot and scheduled update, so nothing from a previous key or project is ever shown.
 
+## Local mode (2.0)
+
+| Class | Responsibility |
+|---|---|
+| `AIVD_Content` | Reads the saved content (`parse_blocks()` + DOM) without running shortcodes or dynamic blocks. |
+| `AIVD_Audit` | Deterministic rules, evidence as codes, score. Bump `VERSION` when a rule changes. |
+| `AIVD_Radar` | Results per post, batches, order, decisions per user. |
+| `AIVD_Install` | Two tables per site, created on first use; idempotent. |
+| `AIVD_Repurpose` | Five text formats from the material of the post. |
+| `AIVD_Integrations` | Links contributed by add-ons; off by default, always with a disclosure. |
+| `AIVD_Links` | Links to TrailSEO, Mencoro and Vuela AI in the panel; an integration that is on replaces the one with its identifier. |
+| `AIVD_Workspace`, `AIVD_Help`, `AIVD_Editor` | Panel with its own menu, help, column and box. |
+
+`aivd_radar.sort_key` holds the whole order as text (`99-points`, `9-formats`, date, ID), so the first three results come from one index. Filters: `aivd_batch_seconds` (1–20, default 5) and `aivd_integrations`. The Vuela AI add-on lives in `addons/` and ships apart.
+
 ## Hooks and constants
 
 ### Filters
@@ -145,7 +160,7 @@ The ruleset applies WordPress-Extra, WordPress-Docs, the text domain and the `ai
 phpcs --standard=PHPCompatibility --runtime-set testVersion 7.4- --extensions=php --ignore=languages .
 ```
 
-Rules of the house: escape late, sanitize early, nonces and capability checks on every handler, no direct database queries outside `uninstall.php` and the lock (`AIVD_Lock`, which must bypass the options cache), no JavaScript unless it earns its place.
+Rules of the house: escape late, sanitize early, nonces and capability checks on every handler, no direct database queries outside `uninstall.php`, the plugin's own tables and the lock (`AIVD_Lock`, which must bypass the options cache), no JavaScript unless it earns its place.
 
 ## Translations
 
@@ -160,7 +175,7 @@ wp i18n make-php languages
 
 Commit the `.po`, `.mo` and `.l10n.php` files. Spanish (Spain) uses the informal *tú*, like WordPress core's es_ES.
 
-The plugin does not call `load_plugin_textdomain()`: as recommended for plugins hosted on WordPress.org, WordPress loads the language packs of translate.wordpress.org just in time. The `.po` in `languages/` is the source to import there (Spanish (Spain), project *TrailSEO AI Visibility for Mencoro*). On installs from GitHub, the `.mo` and `.l10n.php` files work when copied to `wp-content/languages/plugins/`.
+The plugin does not call `load_plugin_textdomain()`. WordPress loads the language packs of translate.wordpress.org just in time and, if there is none, the es_ES bundled in `languages/`.
 
 ## Tests
 
@@ -171,7 +186,7 @@ See [CONTRIBUTING.md](../../CONTRIBUTING.md): `bin/install-wp-tests.sh` prepares
 Development files (`docs/`, `tests/`, `bin/`, `.github/`, `.wordpress-org/`, the READMEs, Composer and PHPUnit files) are marked `export-ignore` in `.gitattributes`, so the zip GitHub builds for a tag, and `git archive`, contain only the plugin:
 
 ```bash
-git archive --format=zip --prefix=trailseo-ai-visibility/ -o trailseo-ai-visibility-1.0.2.zip v1.0.2
+git archive --format=zip --prefix=trailseo-ai-visibility/ -o trailseo-ai-visibility-2.0.0.zip v2.0.0
 ```
 
 Before tagging: bump `Version` in the plugin header, `AIVD_VERSION`, `Stable tag` in `readme.txt`, add a changelog entry and an upgrade notice, regenerate the translations, and run Plugin Check on the zip.

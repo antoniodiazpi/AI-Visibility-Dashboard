@@ -10,6 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Renders the "AI visibility" widget on the WordPress Dashboard.
  *
+ * Local summary first when Mencoro is not connected, after its figures when it is.
  * Server-side only: no JavaScript, no external assets. Charts are inline SVG
  * and HTML, with native tooltips and the figures always printed as text.
  */
@@ -51,13 +52,39 @@ class AIVD_Widget {
 	 * is shown with its age while an update runs in the background.
 	 */
 	public static function render() {
-		echo '<div class="aivd">';
-
-		if ( ! AIVD_Settings::is_configured() ) {
-			self::render_setup();
-			echo '</div>';
+		if ( AIVD_Settings::is_configured() ) {
+			self::render_mencoro();
+			self::render_local( __( 'Your content: what to review this week', 'trailseo-ai-visibility' ) );
 			return;
 		}
+		self::render_local( __( 'What to review this week', 'trailseo-ai-visibility' ) );
+		echo '<div class="aivd">';
+		self::render_setup();
+		echo '</div>';
+	}
+
+	/**
+	 * Editorial summary, made on this site. Independent of Mencoro.
+	 *
+	 * @param string $title Heading.
+	 */
+	private static function render_local( $title ) {
+		echo '<div class="aivd aivd-local"><h3 class="aivd-h">' . esc_html( $title ) . '</h3>';
+		AIVD_Workspace::render_flash();
+		if ( AIVD_Install::ensure() ) {
+			AIVD_Workspace::render_priorities();
+			if ( 'done' !== AIVD_Radar::scan()['status'] ) {
+				AIVD_Workspace::render_scan();
+			}
+		}
+		echo '<p class="aivd-note">' . esc_html__( 'Observations about your saved content, not about AI answers.', 'trailseo-ai-visibility' ) . ' <a href="' . esc_url( AIVD_Workspace::url() ) . '">' . esc_html__( 'Open the overview', 'trailseo-ai-visibility' ) . '</a></p></div>';
+	}
+
+	/**
+	 * Figures of the Mencoro project.
+	 */
+	private static function render_mencoro() {
+		echo '<div class="aivd">';
 
 		$range = self::current_range();
 		$state = AIVD_Data::state( $range );
@@ -225,9 +252,9 @@ class AIVD_Widget {
 	private static function render_setup() {
 		echo '<div class="aivd-state aivd-state--setup">';
 		echo '<p class="aivd-setup-title">' . esc_html__( 'How do ChatGPT, Claude, Perplexity and Google AI talk about your brand?', 'trailseo-ai-visibility' ) . '</p>';
-		echo '<p>' . esc_html__( 'Connect your Mencoro project to see your Share of Voice, mention rate, sentiment, competitors and the sources AI answers cite, right here.', 'trailseo-ai-visibility' ) . '</p>';
+		echo '<p>' . esc_html__( 'Optional: connect your Mencoro project to see your Share of Voice, mention rate, sentiment, competitors and the sources AI answers cite, right here.', 'trailseo-ai-visibility' ) . '</p>';
 		if ( current_user_can( 'manage_options' ) ) {
-			echo '<p><a class="button button-primary" href="' . esc_url( AIVD_Settings::page_url() ) . '">' . esc_html__( 'Connect Mencoro', 'trailseo-ai-visibility' ) . '</a></p>';
+			echo '<p><a class="button" href="' . esc_url( AIVD_Settings::page_url( 'mencoro' ) ) . '">' . esc_html__( 'Connect Mencoro', 'trailseo-ai-visibility' ) . '</a></p>';
 		} else {
 			echo '<p>' . esc_html__( 'Ask an administrator to connect it in Settings → AI Visibility.', 'trailseo-ai-visibility' ) . '</p>';
 		}

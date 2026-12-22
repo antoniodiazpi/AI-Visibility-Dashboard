@@ -2,7 +2,7 @@
 
 [Documentación](README.md) › Primeros pasos
 
-De cero al widget en tu Escritorio en unos cinco minutos.
+Cómo conectar Mencoro y ver sus cifras en tu Escritorio, en unos cinco minutos. Para usar el plugin sin cuenta, mira la [guía de la versión 2.0](guia-2.0.md).
 
 ## Qué necesitas
 

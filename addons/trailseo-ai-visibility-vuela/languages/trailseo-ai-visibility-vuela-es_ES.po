@@ -1,0 +1,49 @@
+# Copyright (C) 2026 TrailSEO
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: TrailSEO AI Visibility – Vuela AI link 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/trailseo-ai-visibility-vuela\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Spanish (Spain)\n"
+"Language: es_ES\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-22T13:18:15+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: trailseo-ai-visibility-vuela\n"
+
+#. Plugin Name of the plugin
+#: trailseo-ai-visibility-vuela.php
+msgid "TrailSEO AI Visibility – Vuela AI link"
+msgstr "TrailSEO AI Visibility – Enlace a Vuela AI"
+
+#. Description of the plugin
+#: trailseo-ai-visibility-vuela.php
+msgid "Optional add-on for TrailSEO AI Visibility. Adds a link to Vuela AI after the video and carousel scripts. Off until an administrator turns it on. It is an affiliate link."
+msgstr "Complemento opcional de TrailSEO AI Visibility. Añade un enlace a Vuela AI después de los guiones de vídeo y del carrusel. Está desactivado hasta que un administrador lo activa. Es un enlace de afiliación."
+
+#. Author of the plugin
+#: trailseo-ai-visibility-vuela.php
+msgid "TrailSEO"
+msgstr "TrailSEO"
+
+#. Author URI of the plugin
+#: trailseo-ai-visibility-vuela.php
+msgid "https://trailseo.com"
+msgstr "https://trailseo.com"
+
+#: trailseo-ai-visibility-vuela.php:42
+msgid "Show the “Open Vuela AI” link after the video and carousel scripts"
+msgstr "Mostrar el enlace «Abrir Vuela AI» después de los guiones de vídeo y del carrusel"
+
+#: trailseo-ai-visibility-vuela.php:44
+msgid "Open Vuela AI"
+msgstr "Abrir Vuela AI"
+
+#: trailseo-ai-visibility-vuela.php:45
+msgid "Vuela AI is an external service. Copy the text here and paste it there: nothing is sent automatically. Using it may have a cost, and TrailSEO may receive a commission if you sign up through this link, which goes through codigoia.com."
+msgstr "Vuela AI es un servicio externo. Copia el texto aquí y pégalo allí: no se envía nada automáticamente. Usarlo puede tener un coste y TrailSEO puede recibir una comisión si te registras con este enlace, que pasa por codigoia.com."

@@ -32,3 +32,4 @@ tests_add_filter(
 
 require $aivd_tests_dir . '/includes/bootstrap.php';
 require __DIR__ . '/class-aivd-test-case.php';
+require __DIR__ . '/class-aivd-local-test-case.php';

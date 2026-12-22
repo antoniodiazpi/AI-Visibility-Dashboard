@@ -6,7 +6,7 @@ Cómo está hecho el plugin, cómo ampliarlo y cómo contribuir.
 
 ## Arquitectura
 
-Sin compilación, sin dependencias en ejecución, sin JavaScript. PHP 7.4+, WordPress 6.5+. Composer solo se usa para las herramientas de desarrollo (PHPCS, PHPUnit).
+Sin compilación, sin dependencias en ejecución, con un pequeño script opcional. PHP 7.4+, WordPress 6.5+. Composer solo se usa para las herramientas de desarrollo (PHPCS, PHPUnit).
 
 ```
 trailseo-ai-visibility/
@@ -77,6 +77,21 @@ Espera tras un error: `Retry-After` en 429 (también para Actualizar), 15 min en
 
 Guardar los ajustes sube `aivd_cache_version` (lista de proyectos) y borra todos los datos guardados y las actualizaciones programadas, así que nunca se muestra nada de una clave o un proyecto anteriores.
 
+## Modo local (2.0)
+
+| Clase | Responsabilidad |
+|---|---|
+| `AIVD_Content` | Lee el contenido guardado (`parse_blocks()` + DOM) sin ejecutar shortcodes ni bloques dinámicos. |
+| `AIVD_Audit` | Reglas deterministas, evidencias como códigos y puntuación. Sube `VERSION` si cambia una regla. |
+| `AIVD_Radar` | Resultado por contenido, lotes, orden y decisiones por usuario. |
+| `AIVD_Install` | Dos tablas por sitio, creadas al usarlas por primera vez; idempotente. |
+| `AIVD_Repurpose` | Cinco formatos de texto con el material de la entrada. |
+| `AIVD_Integrations` | Enlaces que aportan complementos; apagados de inicio y siempre con aviso. |
+| `AIVD_Links` | Enlaces a TrailSEO, Mencoro y Vuela AI en el panel; una integración activada sustituye al que tenga su mismo identificador. |
+| `AIVD_Workspace`, `AIVD_Help`, `AIVD_Editor` | Panel con menú propio, ayuda, columna y caja. |
+
+`aivd_radar.sort_key` guarda el orden completo como texto (`99-puntos`, `9-formatos`, fecha, ID), así que los tres primeros resultados salen de un índice. Filtros: `aivd_batch_seconds` (1–20, por defecto 5) y `aivd_integrations`. El complemento de Vuela AI está en `addons/` y se distribuye aparte.
+
 ## Hooks y constantes
 
 ### Filtros
@@ -145,7 +160,7 @@ El conjunto de reglas aplica WordPress-Extra, WordPress-Docs, el dominio de text
 phpcs --standard=PHPCompatibility --runtime-set testVersion 7.4- --extensions=php --ignore=languages .
 ```
 
-Normas de la casa: escapar al final, sanear al principio, nonces y comprobación de permisos en cada manejador, ninguna consulta directa a la base de datos fuera de `uninstall.php` y del bloqueo (`AIVD_Lock`, que debe saltarse la caché de opciones), y nada de JavaScript salvo que se lo gane.
+Normas de la casa: escapar al final, sanear al principio, nonces y comprobación de permisos en cada manejador, ninguna consulta directa a la base de datos fuera de `uninstall.php`, las tablas propias y del bloqueo (`AIVD_Lock`, que debe saltarse la caché de opciones), y nada de JavaScript salvo que se lo gane.
 
 ## Traducciones
 
@@ -160,7 +175,7 @@ wp i18n make-php languages
 
 Sube los archivos `.po`, `.mo` y `.l10n.php`. El español de España tutea, como la traducción oficial de WordPress (es_ES).
 
-El plugin no llama a `load_plugin_textdomain()`: como se recomienda para los plugins alojados en WordPress.org, WordPress carga sobre la marcha los paquetes de idioma de translate.wordpress.org. El `.po` de `languages/` es el que hay que importar allí (español de España, proyecto *TrailSEO AI Visibility for Mencoro*). En instalaciones desde GitHub, los archivos `.mo` y `.l10n.php` funcionan si se copian a `wp-content/languages/plugins/`.
+El plugin no llama a `load_plugin_textdomain()`. WordPress carga sobre la marcha los paquetes de translate.wordpress.org y, si no hay, el es_ES incluido en `languages/`.
 
 ## Tests
 
@@ -171,7 +186,7 @@ Consulta [CONTRIBUTING.md](../../CONTRIBUTING.md): `bin/install-wp-tests.sh` pre
 Los archivos de desarrollo (`docs/`, `tests/`, `bin/`, `.github/`, `.wordpress-org/`, los README y los archivos de Composer y PHPUnit) están marcados como `export-ignore` en `.gitattributes`, así que el zip que GitHub genera para una etiqueta, y `git archive`, solo contienen el plugin:
 
 ```bash
-git archive --format=zip --prefix=trailseo-ai-visibility/ -o trailseo-ai-visibility-1.0.2.zip v1.0.2
+git archive --format=zip --prefix=trailseo-ai-visibility/ -o trailseo-ai-visibility-2.0.0.zip v2.0.0
 ```
 
 Antes de etiquetar: sube `Version` en la cabecera del plugin, `AIVD_VERSION` y `Stable tag` en `readme.txt`, añade la entrada al registro de cambios y el aviso de actualización, regenera las traducciones y pasa Plugin Check al zip.
