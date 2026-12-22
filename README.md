@@ -20,7 +20,7 @@ Everything runs on your own server: nothing is sent, and no article is changed. 
 
 A free WordPress plugin that adds an **AI visibility** widget to the Dashboard, fed by your [Mencoro](https://mencoro.com/) project. Generative Engine Optimization (GEO) numbers usually live in a separate tool nobody opens; this puts them where site owners, editors and clients already look every day.
 
-<p align="center"><img src=".wordpress-org/screenshot-1.png" alt="AI visibility widget on the WordPress Dashboard, with Share of Voice, mention rate, average position, positivity, a Share of Voice trend, competitors, sentiment, cited sources and the queries that moved most" width="460"></p>
+<p align="center"><img src=".wordpress-org/screenshot-3.png" alt="AI visibility widget on the WordPress Dashboard, with Share of Voice, mention rate, average position, positivity, a Share of Voice trend, competitors, sentiment, cited sources and the queries that moved most" width="460"></p>
 
 <sub>Screenshot with fictitious sample data.</sub>
 
@@ -56,7 +56,7 @@ Engines: ChatGPT, Claude, Perplexity, Google AI Overviews and Google AI Mode —
 
 **Upgrading from 1.0.0 or 1.0.1 installed from GitHub?** The plugin was renamed in 1.0.2 and now lives in the `trailseo-ai-visibility` folder. Deactivate the old version, install and activate the new one (your settings are kept), then remove the old `ai-visibility-dashboard` folder by hand. Don't use **Delete** on the old version: it would erase the settings both versions share.
 
-<p align="center"><img src=".wordpress-org/screenshot-2.png" alt="Settings screen: API key, project, AI engines, default period and who sees the widget" width="720"></p>
+<p align="center"><img src=".wordpress-org/screenshot-4.png" alt="General settings: who sees the widget, content to analyse and the Editorial review column" width="720"></p>
 
 ## For agencies
 

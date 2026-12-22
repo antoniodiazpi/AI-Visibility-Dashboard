@@ -52,7 +52,7 @@ Motores: ChatGPT, Claude, Perplexity, Google AI Overviews y Google Modo IA, los 
 
 **¿Vienes de la 1.0.0 o la 1.0.1 instalada desde GitHub?** En la 1.0.2 el plugin cambió de nombre y ahora vive en la carpeta `trailseo-ai-visibility`. Desactiva la versión antigua, instala y activa la nueva (se conservan los ajustes) y borra a mano la carpeta antigua `ai-visibility-dashboard`. No uses **Borrar** con la versión antigua: eliminaría los ajustes que comparten las dos.
 
-<p align="center"><img src="docs/settings.png" alt="Pantalla de ajustes: clave de API, proyecto, motores de IA, periodo por defecto y quién ve el widget" width="720"></p>
+<p align="center"><img src="docs/settings.png" alt="Ajustes generales: quién ve el widget, qué contenido se analiza y la columna Revisión editorial" width="720"></p>
 
 ## Para agencias
 

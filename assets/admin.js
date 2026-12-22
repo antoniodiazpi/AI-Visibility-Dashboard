@@ -37,7 +37,7 @@
 				return 0 === line.indexOf( label + ':' );
 			} ).map( function ( line ) {
 				return line.slice( label.length + 1 ).trim();
-			} ).join( '\n' );
+			} ).filter( Boolean ).join( '\n' );
 		}
 
 		function done( ok ) {

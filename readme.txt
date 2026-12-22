@@ -121,9 +121,11 @@ Use the `aivd_cache_ttl` filter, in seconds.
 
 == Screenshots ==
 
-1. The AI visibility widget on the Dashboard (sample data).
-2. Settings screen with the connection status.
-3. The widget on a phone (sample data).
+1. The overview: three posts to review this week, each with its reason (sample content).
+2. A post turned into a 30-second video script, with the next step (sample content).
+3. The widget on the Dashboard with Mencoro connected (sample data).
+4. General settings.
+5. The widget with Mencoro connected, on a phone (sample data).
 
 == Changelog ==
 
