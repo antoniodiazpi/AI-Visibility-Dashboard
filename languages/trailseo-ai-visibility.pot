@@ -2,40 +2,40 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: TrailSEO AI Visibility 2.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/trailseo-ai-visibility\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T16:40:20+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-23T07:19:34+00:00\n"
+"Project-Id-Version: TrailSEO AI Visibility 2.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/AI-Visibility-Dashboard\n"
 "X-Domain: trailseo-ai-visibility\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: trailseo-ai-visibility.php
+#: trailseo-ai-visibility.php:3
 msgid "TrailSEO AI Visibility"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: trailseo-ai-visibility.php
+#: trailseo-ai-visibility.php:4
 msgid "https://github.com/antoniodiazpi/ai-visibility-dashboard"
 msgstr ""
 
 #. Description of the plugin
-#: trailseo-ai-visibility.php
+#: trailseo-ai-visibility.php:5
 msgid "See which three posts to review this week, why, and what to do with them, without an account. Connect Mencoro to also follow how ChatGPT, Claude, Perplexity and Google AI talk about your brand."
 msgstr ""
 
 #. Author of the plugin
-#: trailseo-ai-visibility.php
+#: trailseo-ai-visibility.php:9
 msgid "TrailSEO"
 msgstr ""
 
 #. Author URI of the plugin
-#: trailseo-ai-visibility.php
+#: trailseo-ai-visibility.php:10
 msgid "https://trailseo.com"
 msgstr ""
 
@@ -79,7 +79,8 @@ msgstr ""
 
 #: includes/class-aivd-admin.php:196
 #: includes/class-aivd-editor.php:221
-#: includes/class-aivd-workspace.php:171
+#: includes/class-aivd-gsc-screen.php:34
+#: includes/class-aivd-workspace.php:172
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -104,7 +105,7 @@ msgid "Integrations"
 msgstr ""
 
 #: includes/class-aivd-admin.php:305
-#: includes/class-aivd-workspace.php:322
+#: includes/class-aivd-workspace.php:323
 msgid "Sections"
 msgstr ""
 
@@ -179,13 +180,11 @@ msgstr ""
 msgid "API key"
 msgstr ""
 
-#. translators: %s: last four characters of the API key.
 #: includes/class-aivd-admin.php:425
 #, php-format
 msgid "Defined in wp-config.php with the MENCORO_API_KEY constant (ends in %s)."
 msgstr ""
 
-#. translators: %s: last four characters of the API key.
 #: includes/class-aivd-admin.php:427
 #, php-format
 msgid "Read from the MENCORO_API_KEY environment variable (ends in %s)."
@@ -318,7 +317,7 @@ msgid "Not updated yet"
 msgstr ""
 
 #: includes/class-aivd-admin.php:577
-#: includes/class-aivd-workspace.php:580
+#: includes/class-aivd-workspace.php:584
 msgid "Status"
 msgstr ""
 
@@ -389,7 +388,6 @@ msgstr ""
 msgid "Mencoro could not find this project with this key. Choose the project again in the settings."
 msgstr ""
 
-#. translators: %d: number of seconds.
 #: includes/class-aivd-api.php:215
 #, php-format
 msgid "Too many requests to Mencoro. Try again in %d second."
@@ -664,7 +662,7 @@ msgid "Not analysed"
 msgstr ""
 
 #: includes/class-aivd-editor.php:84
-#: includes/class-aivd-workspace.php:563
+#: includes/class-aivd-workspace.php:567
 msgid "Waiting to be analysed"
 msgstr ""
 
@@ -695,9 +693,275 @@ msgid "Analyse"
 msgstr ""
 
 #: includes/class-aivd-editor.php:176
-#: includes/class-aivd-workspace.php:70
-#: includes/class-aivd-workspace.php:690
+#: includes/class-aivd-workspace.php:71
+#: includes/class-aivd-workspace.php:694
 msgid "Repurpose"
+msgstr ""
+
+#: includes/class-aivd-gsc-file.php:51
+msgid "The file is empty or larger than 2 MB. Export it again from Search Console."
+msgstr ""
+
+#: includes/class-aivd-gsc-file.php:69
+msgid "This file is from another report, or compares two periods. Open the Generative AI report in Search Console, without comparing, and export it."
+msgstr ""
+
+#: includes/class-aivd-gsc-file.php:78
+msgid "No list of pages was found in the file. Upload the Excel or CSV file as Search Console exports it, without changing it."
+msgstr ""
+
+#: includes/class-aivd-gsc-file.php:89
+msgid "This server cannot open Excel or zip files. Export as CSV, unzip it on your computer and upload only the file with the pages."
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:40
+msgid "The Search Console data has been deleted."
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:47
+msgid "The file did not arrive. Choose it again; if it still fails, your server may not accept uploads of that size."
+msgstr ""
+
+#. translators: 1: pages in the file, 2: how many match content of this site.
+#: includes/class-aivd-gsc-screen.php:69
+#, php-format
+msgid "Imported: %1$s page, %2$s matched with your content."
+msgid_plural "Imported: %1$s pages, %2$s matched with your content."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aivd-gsc-screen.php:79
+msgid "Shown in Google’s AI, no clicks"
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:81
+msgid "Find out which of your pages Google shows in AI Overviews and AI Mode without anybody opening them, and what you could add to each one. The data comes from a file that you export from Search Console."
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:85
+msgid "Only an administrator can upload the file."
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:94
+msgid "Update the data"
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:105
+msgid "Open the Generative AI report in Search Console"
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:105
+#: includes/class-aivd-integrations.php:110
+#: includes/class-aivd-links.php:89
+#: includes/class-aivd-links.php:114
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:105
+msgid "and choose this site and the last 3 months."
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:106
+msgid "Click Export and download it as Excel or CSV."
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:107
+msgid "Upload the file here, without changing it."
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:112
+msgid "Search Console file (.xlsx, .zip or .csv)"
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:113
+msgid "Import"
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:114
+msgid "The file is read on your own server and is not kept: only the addresses, their figures, the dates and the filters are stored. Nothing is sent anywhere. Each import replaces the previous one."
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:119
+msgid "Delete this data"
+msgstr ""
+
+#. translators: 1: pages without clicks, 2: pages shown.
+#: includes/class-aivd-gsc-screen.php:135
+#, php-format
+msgid "%1$s of the %2$s page shown got no clicks."
+msgid_plural "%1$s of the %2$s pages shown got no clicks."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: first day, 2: last day.
+#: includes/class-aivd-gsc-screen.php:145
+#, php-format
+msgid "Data from %1$s to %2$s."
+msgstr ""
+
+#. translators: %s: date.
+#: includes/class-aivd-gsc-screen.php:148
+#, php-format
+msgid "Imported on %s."
+msgstr ""
+
+#. translators: %s: list of filters.
+#: includes/class-aivd-gsc-screen.php:155
+#, php-format
+msgid "Filters of the file: %s."
+msgstr ""
+
+#. translators: %s: number of addresses.
+#: includes/class-aivd-gsc-screen.php:159
+#, php-format
+msgid "%s address of another site was left out."
+msgid_plural "%s addresses of other sites were left out."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: most impressions of a page, 2: impressions needed.
+#: includes/class-aivd-gsc-screen.php:167
+#, php-format
+msgid "There is too little data to draw conclusions: the most shown page without clicks has %1$s impressions. Below %2$s, getting no clicks can be pure chance. Use the list as a source of ideas and import again in a few weeks."
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:187
+msgid "Every page shown in the file got at least one click."
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:188
+msgid "There are no pages without clicks here among the content you can edit."
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:192
+msgid "Page"
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:192
+#: includes/class-aivd-gsc-screen.php:237
+msgid "Impressions"
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:192
+#: includes/class-aivd-gsc-screen.php:241
+msgid "What to add"
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:192
+#: includes/class-aivd-gsc-screen.php:255
+#: includes/class-aivd-workspace.php:606
+#: includes/class-aivd-workspace.php:666
+msgid "Actions"
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:206
+#: includes/class-aivd-workspace.php:622
+msgid "Back to the beginning"
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:209
+#: includes/class-aivd-workspace.php:625
+msgid "Next"
+msgstr ""
+
+#. translators: %s: number of addresses, 2 or more.
+#: includes/class-aivd-gsc-screen.php:235
+#, php-format
+msgid "Adds up %s addresses of the same page."
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:239
+msgid "Little data"
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:249
+msgid "A video also fits."
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:252
+msgid "It does not match any published content. It may be the home page, a category, a file or a page that has moved. Check it by hand."
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:257
+#: includes/class-aivd-workspace.php:499
+msgid "Edit"
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:259
+msgid "View"
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:269
+#: includes/class-aivd-workspace.php:508
+msgid "Prepare script"
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:280
+msgid "How to read it"
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:282
+msgid "Being shown also counts: these pages are not bad and do not need to be removed. The idea is to add something that the AI answer cannot give."
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:283
+msgid "The suggestions come from fixed rules about your saved content. They do not promise clicks."
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:284
+msgid "Search Console exports as 0 the figures it shows as “~” or “-”, so some page may have had a click."
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:285
+msgid "The sum of the pages may not match the total of the chart, because Google counts them in different ways."
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:290
+msgid "Search Console tells which pages the AI shows, not for which questions. Mencoro follows the questions you choose."
+msgstr ""
+
+#: includes/class-aivd-gsc-screen.php:292
+#: includes/class-aivd-links.php:111
+#: includes/class-aivd-widget.php:257
+msgid "Connect Mencoro"
+msgstr ""
+
+#. translators: 1: site of the file, 2: this site.
+#: includes/class-aivd-gsc.php:102
+#, php-format
+msgid "The file is about %1$s and this site is %2$s. Export the report of this site."
+msgstr ""
+
+#: includes/class-aivd-gsc.php:286
+msgid "It is your privacy policy: it does not need clicks."
+msgstr ""
+
+#: includes/class-aivd-gsc.php:295
+msgid "Template"
+msgstr ""
+
+#. translators: %s: number of steps, 3 or more.
+#: includes/class-aivd-gsc.php:297
+#, php-format
+msgid "It has numbered lists with %s steps in all. Add a template or a checklist to download, so readers can follow them."
+msgstr ""
+
+#: includes/class-aivd-gsc.php:300
+msgid "Calculator"
+msgstr ""
+
+#. translators: %s: figure found in the text, e.g. "40 %".
+#: includes/class-aivd-gsc.php:302
+#, php-format
+msgid "It gives figures, such as “%s”. If they depend on each case, add a calculator where readers enter their own."
+msgstr ""
+
+#: includes/class-aivd-gsc.php:305
+msgid "Example of your own"
+msgstr ""
+
+#: includes/class-aivd-gsc.php:306
+msgid "Add an example with your own data: a real case, a screenshot or a before and after."
 msgstr ""
 
 #: includes/class-aivd-help.php:20
@@ -713,141 +977,147 @@ msgid "Review up to three posts. For each one you see why it is there, and you c
 msgstr ""
 
 #: includes/class-aivd-help.php:23
+msgid "In Google AI, an administrator uploads the file of the Generative AI report of Search Console to see which pages are shown without clicks and what to add to them."
+msgstr ""
+
+#: includes/class-aivd-help.php:24
 msgid "In Repurpose, choose a post and a format, edit the text and copy or download it. The plugin never publishes or changes your articles."
 msgstr ""
 
-#: includes/class-aivd-help.php:25
+#: includes/class-aivd-help.php:26
 msgid "How to read the signals"
 msgstr ""
 
-#: includes/class-aivd-help.php:26
+#: includes/class-aivd-help.php:27
 msgid "Each check looks at something that can be seen in the saved content. The limits are practical guides of this plugin, not official criteria of any search engine or AI."
 msgstr ""
 
-#: includes/class-aivd-help.php:27
+#: includes/class-aivd-help.php:28
 msgid "“X of Y checks passed” only counts the ones that apply. Those that do not apply or cannot be verified are left out. It is not a score of quality or visibility."
 msgstr ""
 
-#: includes/class-aivd-help.php:28
+#: includes/class-aivd-help.php:29
 msgid "“Not verifiable” means that part of the content comes from a shortcode or dynamic block that only exists once the page is rendered. The plugin does not run them."
 msgstr ""
 
-#: includes/class-aivd-help.php:29
+#: includes/class-aivd-help.php:30
 msgid "Words are counted by spaces, so in languages written without them, such as Chinese or Japanese, checks that depend on length may not apply."
 msgstr ""
 
-#: includes/class-aivd-help.php:31
+#: includes/class-aivd-help.php:32
 msgid "How the order is decided"
 msgstr ""
 
-#: includes/class-aivd-help.php:32
+#: includes/class-aivd-help.php:33
 msgid "3 points for structure or sources, 2 for the opening paragraph or internal links and 1 for a pending review. The points add up."
 msgstr ""
 
-#: includes/class-aivd-help.php:33
+#: includes/class-aivd-help.php:34
 msgid "With the same points, content with more optional ideas (video, carousel) goes first, then the one modified longest ago, then the lowest ID."
 msgstr ""
 
-#: includes/class-aivd-help.php:34
+#: includes/class-aivd-help.php:35
 msgid "Traffic, sales and citations are not used. The three posts of the week show different reasons when they can."
 msgstr ""
 
-#: includes/class-aivd-help.php:35
+#: includes/class-aivd-help.php:36
 msgid "What you snooze or mark as reviewed only affects you. It comes back if the content changes or a new signal appears."
 msgstr ""
 
-#: includes/class-aivd-help.php:37
-msgid "Four different things"
-msgstr ""
-
 #: includes/class-aivd-help.php:38
-msgid "Editorial observations: what this plugin sees in your saved content. They need no account."
+msgid "Five different things"
 msgstr ""
 
 #: includes/class-aivd-help.php:39
-msgid "Mentions and citations: what Mencoro finds in the AI answers it monitors, if you connect it. Citations are counted per domain, so they do not tell which of your articles was cited."
+msgid "Editorial observations: what this plugin sees in your saved content. They need no account."
 msgstr ""
 
 #: includes/class-aivd-help.php:40
-msgid "Visits from people who come from an AI: this version does not measure them."
+msgid "Mentions and citations: what Mencoro finds in the AI answers it monitors, if you connect it. Citations are counted per domain, so they do not tell which of your articles was cited."
 msgstr ""
 
 #: includes/class-aivd-help.php:41
-msgid "Requests from AI bots: this version does not measure them."
+msgid "Impressions and clicks in Google’s AI: what Search Console counts for each page, if you import its file. They do not tell for which questions."
+msgstr ""
+
+#: includes/class-aivd-help.php:42
+msgid "Visits from people who come from an AI: this version does not measure them."
 msgstr ""
 
 #: includes/class-aivd-help.php:43
-msgid "What data is processed"
-msgstr ""
-
-#: includes/class-aivd-help.php:44
-msgid "The analysis and the scripts are made on your own server. Your texts are not sent to anyone, not even to Mencoro."
+msgid "Requests from AI bots: this version does not measure them."
 msgstr ""
 
 #: includes/class-aivd-help.php:45
-msgid "For each post the plugin stores the result of the checks, short evidence and a fingerprint of the content, never a copy of the article. It also stores your decisions."
+msgid "What data is processed"
 msgstr ""
 
 #: includes/class-aivd-help.php:46
-msgid "Drafts, private content and content with a password are not analysed. If something stops being public, its result is deleted."
+msgid "The analysis and the scripts are made on your own server. Your texts are not sent to anyone, not even to Mencoro."
 msgstr ""
 
 #: includes/class-aivd-help.php:47
-msgid "Deactivating the plugin keeps the data; deleting it removes all of it."
+msgid "For each post the plugin stores the result of the checks, short evidence and a fingerprint of the content, never a copy of the article. It also stores your decisions."
+msgstr ""
+
+#: includes/class-aivd-help.php:48
+msgid "From the Search Console file it stores the addresses, their clicks and impressions, the dates and the filters. The file is not kept and Google is never contacted."
 msgstr ""
 
 #: includes/class-aivd-help.php:49
-msgid "How to disconnect"
+msgid "Drafts, private content and content with a password are not analysed. If something stops being public, its result is deleted."
 msgstr ""
 
 #: includes/class-aivd-help.php:50
-msgid "Mencoro: Settings → AI Visibility → Mencoro, tick “Remove the saved key” and save. If the key is in wp-config.php or in the environment, remove it there."
-msgstr ""
-
-#: includes/class-aivd-help.php:51
-msgid "Other tools: Settings → AI Visibility → Integrations, untick them and save. Each section is saved on its own, so this does not touch Mencoro."
+msgid "Deactivating the plugin keeps the data; deleting it removes all of it."
 msgstr ""
 
 #: includes/class-aivd-help.php:52
+msgid "How to disconnect"
+msgstr ""
+
+#: includes/class-aivd-help.php:53
+msgid "Mencoro: Settings → AI Visibility → Mencoro, tick “Remove the saved key” and save. If the key is in wp-config.php or in the environment, remove it there."
+msgstr ""
+
+#: includes/class-aivd-help.php:54
+msgid "Other tools: Settings → AI Visibility → Integrations, untick them and save. Each section is saved on its own, so this does not touch Mencoro."
+msgstr ""
+
+#: includes/class-aivd-help.php:55
 msgid "The local analysis keeps working without any of them."
 msgstr ""
 
-#: includes/class-aivd-help.php:65
+#: includes/class-aivd-help.php:68
 msgid "The checks"
 msgstr ""
 
-#: includes/class-aivd-help.php:67
+#: includes/class-aivd-help.php:70
 msgid "The first paragraph, before the first section, has 15 to 90 words. It does not judge whether it answers the question."
 msgstr ""
 
-#: includes/class-aivd-help.php:68
+#: includes/class-aivd-help.php:71
 msgid "From 600 words: at least two H2 headings and no skipped levels."
 msgstr ""
 
-#: includes/class-aivd-help.php:69
+#: includes/class-aivd-help.php:72
 msgid "From 400 words: some link in the text to another page of your site."
 msgstr ""
 
-#: includes/class-aivd-help.php:70
+#: includes/class-aivd-help.php:73
 msgid "If there are percentages or amounts of money: some external link. Having one does not prove the figure."
 msgstr ""
 
-#: includes/class-aivd-help.php:71
+#: includes/class-aivd-help.php:74
 msgid "Modified in the last 365 days. An older article is not necessarily wrong."
 msgstr ""
 
-#: includes/class-aivd-help.php:72
+#: includes/class-aivd-help.php:75
 msgid "Three or more steps or sections and no detectable video or audio. It never lowers the result."
 msgstr ""
 
-#: includes/class-aivd-help.php:73
+#: includes/class-aivd-help.php:76
 msgid "Five or more images hosted on your site. It never lowers the result, and does not assume that you own the rights."
-msgstr ""
-
-#: includes/class-aivd-integrations.php:110
-#: includes/class-aivd-links.php:89
-#: includes/class-aivd-links.php:114
-msgid "(opens in a new tab)"
 msgstr ""
 
 #: includes/class-aivd-links.php:34
@@ -904,11 +1174,6 @@ msgstr ""
 
 #: includes/class-aivd-links.php:102
 msgid "If you want to go further"
-msgstr ""
-
-#: includes/class-aivd-links.php:111
-#: includes/class-aivd-widget.php:257
-msgid "Connect Mencoro"
 msgstr ""
 
 #: includes/class-aivd-repurpose.php:64
@@ -1062,7 +1327,7 @@ msgstr ""
 
 #: includes/class-aivd-repurpose.php:359
 #: includes/class-aivd-repurpose.php:366
-#: includes/class-aivd-workspace.php:602
+#: includes/class-aivd-workspace.php:606
 msgid "Title"
 msgstr ""
 
@@ -1145,7 +1410,7 @@ msgid "Turn the outline above into this format: %s."
 msgstr ""
 
 #: includes/class-aivd-repurpose.php:453
-#: includes/class-aivd-workspace.php:726
+#: includes/class-aivd-workspace.php:730
 msgid "Audience"
 msgstr ""
 
@@ -1154,12 +1419,12 @@ msgid "who it is for"
 msgstr ""
 
 #: includes/class-aivd-repurpose.php:454
-#: includes/class-aivd-workspace.php:727
+#: includes/class-aivd-workspace.php:731
 msgid "Goal"
 msgstr ""
 
 #: includes/class-aivd-repurpose.php:455
-#: includes/class-aivd-workspace.php:728
+#: includes/class-aivd-workspace.php:732
 msgid "Tone"
 msgstr ""
 
@@ -1224,7 +1489,7 @@ msgid "Your content: what to review this week"
 msgstr ""
 
 #: includes/class-aivd-widget.php:60
-#: includes/class-aivd-workspace.php:372
+#: includes/class-aivd-workspace.php:376
 msgid "What to review this week"
 msgstr ""
 
@@ -1270,8 +1535,8 @@ msgstr ""
 #: includes/class-aivd-widget.php:167
 #: includes/class-aivd-widget.php:695
 #: includes/class-aivd-workspace.php:58
-#: includes/class-aivd-workspace.php:327
-#: trailseo-ai-visibility.php:68
+#: includes/class-aivd-workspace.php:328
+#: trailseo-ai-visibility.php:72
 msgid "Settings"
 msgstr ""
 
@@ -1523,308 +1788,291 @@ msgid "Overview"
 msgstr ""
 
 #: includes/class-aivd-workspace.php:69
-#: includes/class-aivd-workspace.php:576
+#: includes/class-aivd-workspace.php:580
 msgid "Opportunities"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:71
+#: includes/class-aivd-workspace.php:70
+msgid "Google AI"
+msgstr ""
+
+#: includes/class-aivd-workspace.php:72
 msgid "Help"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:131
+#: includes/class-aivd-workspace.php:132
 msgid "Copied."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:132
+#: includes/class-aivd-workspace.php:133
 msgid "It could not be copied. Select the text and copy it by hand."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:133
+#: includes/class-aivd-workspace.php:134
 msgid "The analysis has paused. Use Continue to resume it."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:134
+#: includes/class-aivd-workspace.php:135
 msgid "There are unsaved changes: this result is about the saved version."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:135
+#: includes/class-aivd-workspace.php:136
 msgid "It could not be updated. Reload the page and try again."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:202
+#: includes/class-aivd-workspace.php:203
 msgid "A batch is already being analysed. Wait a few seconds and use Continue."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:239
+#: includes/class-aivd-workspace.php:240
 msgid "Snoozed for 7 days. It comes back earlier if its content changes."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:240
+#: includes/class-aivd-workspace.php:241
 msgid "Marked as reviewed. It comes back if its content changes."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:241
+#: includes/class-aivd-workspace.php:242
 msgid "Back in the list of opportunities."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:246
+#: includes/class-aivd-workspace.php:247
 msgid "It could not be saved: this post has to be analysed again first."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:266
+#: includes/class-aivd-workspace.php:267
 msgid "There is no text to download, or it is too long."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:304
+#: includes/class-aivd-workspace.php:305
 msgid "The plugin could not create its tables in the database, so the local analysis is not available. Ask your host to allow WordPress to create tables."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:374
+#: includes/class-aivd-workspace.php:378
 msgid "Analysis"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:376
+#: includes/class-aivd-workspace.php:380
 msgid "These are observations about how your saved content is built. They do not measure visibility in AI answers, quality or traffic, and do not promise more citations."
 msgstr ""
 
 #. translators: 1: posts analysed, 2: posts to analyse.
-#: includes/class-aivd-workspace.php:391
+#: includes/class-aivd-workspace.php:395
 #, php-format
 msgid "%1$s of %2$s analysed."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:392
+#: includes/class-aivd-workspace.php:396
 msgid "Analysis in progress."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:392
+#: includes/class-aivd-workspace.php:396
 msgid "Analysis stopped."
 msgstr ""
 
 #. translators: 1: posts analysed, 2: date and time.
-#: includes/class-aivd-workspace.php:396
+#: includes/class-aivd-workspace.php:400
 #, php-format
 msgid "%1$s post analysed. Finished on %2$s."
 msgid_plural "%1$s posts analysed. Finished on %2$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-aivd-workspace.php:399
+#: includes/class-aivd-workspace.php:403
 msgid "Your content has not been analysed yet."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:404
+#: includes/class-aivd-workspace.php:408
 msgid "Progress of the analysis"
 msgstr ""
 
 #. translators: %s: number of posts.
-#: includes/class-aivd-workspace.php:409
+#: includes/class-aivd-workspace.php:413
 #, php-format
 msgid "%s post could not be analysed; the rest were."
 msgid_plural "%s posts could not be analysed; the rest were."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-aivd-workspace.php:414
+#: includes/class-aivd-workspace.php:418
 msgid "Only an administrator can start or continue the analysis."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:423
+#: includes/class-aivd-workspace.php:427
 msgid "Continue"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:425
+#: includes/class-aivd-workspace.php:429
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:427
+#: includes/class-aivd-workspace.php:431
 msgid "Start again"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:430
+#: includes/class-aivd-workspace.php:434
 msgid "Analyse again"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:432
+#: includes/class-aivd-workspace.php:436
 msgid "Analyse my content"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:468
+#: includes/class-aivd-workspace.php:472
 msgid "Analyse your published content to see up to three posts worth reviewing, why, and what you can do with them. It runs on your own site: no account, no cost and nothing is sent anywhere."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:470
+#: includes/class-aivd-workspace.php:474
 msgid "There is no public content to analyse yet. Publish your first post or page, without a password, and analyse it from here."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:472
+#: includes/class-aivd-workspace.php:476
 msgid "Write a post"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:475
+#: includes/class-aivd-workspace.php:479
 msgid "Nothing to review among what has been analysed so far."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:477
+#: includes/class-aivd-workspace.php:481
 msgid "Nothing left to review among the content you can edit."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:481
+#: includes/class-aivd-workspace.php:485
 msgid "Some content was edited after the analysis. Open the overview to analyse it again."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:495
-msgid "Edit"
-msgstr ""
-
-#: includes/class-aivd-workspace.php:504
-msgid "Prepare script"
-msgstr ""
-
-#: includes/class-aivd-workspace.php:515
+#: includes/class-aivd-workspace.php:519
 msgid "Reopen"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:517
+#: includes/class-aivd-workspace.php:521
 msgid "Snooze 7 days"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:518
+#: includes/class-aivd-workspace.php:522
 msgid "Mark as reviewed"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:560
+#: includes/class-aivd-workspace.php:564
 msgid "Open"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:561
+#: includes/class-aivd-workspace.php:565
 msgid "Snoozed"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:562
+#: includes/class-aivd-workspace.php:566
 msgid "Reviewed"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:564
+#: includes/class-aivd-workspace.php:568
 msgid "Nothing to suggest"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:566
+#: includes/class-aivd-workspace.php:570
 msgid "All types"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:570
+#: includes/class-aivd-workspace.php:574
 msgid "All opportunities"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:578
+#: includes/class-aivd-workspace.php:582
 msgid "Type"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:579
+#: includes/class-aivd-workspace.php:583
 msgid "Opportunity"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:581
+#: includes/class-aivd-workspace.php:585
 msgid "Filter"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:595
+#: includes/class-aivd-workspace.php:599
 msgid "Your content has not been analysed yet. Start in the Overview tab."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:596
+#: includes/class-aivd-workspace.php:600
 msgid "There is nothing with these filters."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:602
-#: includes/class-aivd-workspace.php:643
+#: includes/class-aivd-workspace.php:606
+#: includes/class-aivd-workspace.php:647
 msgid "Reason"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:602
-#: includes/class-aivd-workspace.php:658
+#: includes/class-aivd-workspace.php:606
+#: includes/class-aivd-workspace.php:662
 msgid "Checks"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:602
-#: includes/class-aivd-workspace.php:660
+#: includes/class-aivd-workspace.php:606
+#: includes/class-aivd-workspace.php:664
 msgid "Last modified"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:602
-#: includes/class-aivd-workspace.php:662
-msgid "Actions"
-msgstr ""
-
-#: includes/class-aivd-workspace.php:618
-msgid "Back to the beginning"
-msgstr ""
-
-#: includes/class-aivd-workspace.php:621
-msgid "Next"
-msgstr ""
-
-#: includes/class-aivd-workspace.php:645
+#: includes/class-aivd-workspace.php:649
 msgid "It could not be analysed."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:647
+#: includes/class-aivd-workspace.php:651
 msgid "Edited after the last analysis."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:649
+#: includes/class-aivd-workspace.php:653
 msgid "Nothing to suggest."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:697
+#: includes/class-aivd-workspace.php:701
 msgid "That content is not available: it has to be public, without a password, and you need permission to edit it."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:722
+#: includes/class-aivd-workspace.php:726
 msgid "Article:"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:722
+#: includes/class-aivd-workspace.php:726
 msgid "Choose another"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:725
+#: includes/class-aivd-workspace.php:729
 msgid "Format"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:726
+#: includes/class-aivd-workspace.php:730
 msgid "e.g. people starting a vegetable garden"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:729
+#: includes/class-aivd-workspace.php:733
 msgid "Prepare text"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:736
+#: includes/class-aivd-workspace.php:740
 msgid "Edit it here before copying or downloading it. It is not saved: changing the options above replaces it. Fill in the parts in square brackets."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:738
+#: includes/class-aivd-workspace.php:742
 msgid "Copy text"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:739
+#: includes/class-aivd-workspace.php:743
 msgid "Download TXT"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:750
+#: includes/class-aivd-workspace.php:754
 msgid "Choose a published post to turn it into a script, a carousel, a newsletter or a social post, using its own headings and sentences."
 msgstr ""
 
-#: includes/class-aivd-workspace.php:752
+#: includes/class-aivd-workspace.php:756
 msgid "Search by title"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:752
+#: includes/class-aivd-workspace.php:756
 msgid "Search"
 msgstr ""
 
-#: includes/class-aivd-workspace.php:780
+#: includes/class-aivd-workspace.php:784
 msgid "No public content that you can edit was found."
 msgstr ""

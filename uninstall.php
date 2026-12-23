@@ -1,7 +1,7 @@
 <?php
 /**
  * Removes everything the plugin stored: settings, the API key, cached data,
- * the local analysis with its tables, locks and scheduled updates.
+ * the local analysis with its tables, the Search Console import, locks and scheduled updates.
  *
  * @package AIVisibilityDashboard
  */
@@ -27,7 +27,7 @@ function aivd_uninstall_site() {
 	wp_unschedule_hook( 'aivd_background_refresh' );
 
 	// Local analysis.
-	foreach ( array( 'aivd_local', 'aivd_scan', 'aivd_integrations', 'aivd_db_version' ) as $aivd_option ) {
+	foreach ( array( 'aivd_local', 'aivd_scan', 'aivd_integrations', 'aivd_gsc', 'aivd_db_version' ) as $aivd_option ) {
 		delete_option( $aivd_option );
 	}
 	foreach ( array( 'aivd_radar', 'aivd_decisions' ) as $aivd_table ) {

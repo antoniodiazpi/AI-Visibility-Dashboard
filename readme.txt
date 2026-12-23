@@ -4,7 +4,7 @@ Tags: seo, ai, content audit, geo, editorial
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,6 +18,7 @@ Open WordPress and know which three posts to review this week, why, and what you
 
 * **Three posts to review**, each with a specific reason, such as "It jumps from H2 to H4 at…" or "It has 5 sections and no detectable video". Edit it, prepare a script, snooze it for 7 days or mark it as reviewed.
 * **Editorial review** in the list of posts and in both editors: opening paragraph, structure, internal links, sources of the figures and date of the last review, with the evidence for each check.
+* **Shown in Google's AI, no clicks**: upload the file of the Generative AI report of Search Console and see which pages Google shows in AI Overviews and AI Mode without anybody opening them, with something to add to each one: a template, a calculator, an example of your own or a video. It warns you when there is too little data. No Google account is connected.
 * **Repurpose**: turn a post into an editable 30-second vertical video, explainer video, five-slide carousel, newsletter or social post, using its own headings and sentences, with instructions for an assistant and a list of facts to check. Copy it or download it as TXT. Gaps are marked, never made up.
 
 The checks are practical guides about how the saved content is built. They are not criteria of any search engine or AI provider, do not score quality or visibility, and do not promise more citations. Shortcodes and dynamic blocks are never run: what depends on them is shown as not verifiable.
@@ -69,7 +70,7 @@ The local analysis and the scripts use no external service. Only if you save a M
 
 Mencoro terms of use and privacy policy: https://mencoro.com/legal/
 
-The plugin does not contact any other service and collects no usage data. It shows links to trailseo.com and mencoro.com, which only open if you click them. The video guide on trailseo.com has affiliate links to Vuela AI: TrailSEO may receive a commission.
+The plugin does not contact any other service and collects no usage data. It shows links to trailseo.com, mencoro.com and Google Search Console, which only open if you click them. The Search Console file you upload is read on your own server and is not kept. The video guide on trailseo.com has affiliate links to Vuela AI: TrailSEO may receive a commission.
 
 == Installation ==
 
@@ -89,7 +90,11 @@ No. The analysis, the weekly priorities and the scripts work without one. A Menc
 
 = Does it know which of my articles an AI has cited? =
 
-No. Mencoro's figures are per domain, so the plugin never assigns a citation to an article.
+No. Mencoro's figures are per domain, so the plugin never assigns a citation to an article. The Search Console file tells which pages Google's AI shows and how many clicks they get, but not for which questions.
+
+= Which Search Console file do I upload? =
+
+The one from the Generative AI report: open it in Search Console, click Export and choose Excel or CSV. Upload it in TrailSEO AI → Google AI. Files of other reports, comparisons and other sites are rejected. On a test copy with another domain, use the `aivd_gsc_hosts` filter to accept the public one.
 
 = Does it change my content? =
 
@@ -129,6 +134,11 @@ Use the `aivd_cache_ttl` filter, in seconds.
 
 == Changelog ==
 
+= 2.1.0 =
+* New: Google AI tab. Upload the Generative AI report exported from Search Console (Excel or CSV) and see which pages are shown without clicks, most shown first, with a suggestion for each one.
+* New: warning when there is too little data to draw conclusions.
+* The file is read on your own server and is not kept. Google is never contacted, and the three weekly priorities do not change.
+
 = 2.0.0 =
 * New: works without an account. Local analysis of your published content with up to three posts to review each week, their reasons and actions.
 * New: its own panel in the admin menu, TrailSEO AI, with Overview, Opportunities, Repurpose and Help.
@@ -161,6 +171,9 @@ Use the `aivd_cache_ttl` filter, in seconds.
 * First release.
 
 == Upgrade Notice ==
+
+= 2.1.0 =
+See which pages Google's AI shows without clicks, from a Search Console file, and what to add to each one. Nothing else changes.
 
 = 2.0.0 =
 Now useful without an account: see which three posts to review this week and turn them into scripts. Your Mencoro settings and figures are kept.

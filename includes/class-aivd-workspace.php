@@ -67,6 +67,7 @@ class AIVD_Workspace {
 		return array(
 			'overview'      => __( 'Overview', 'trailseo-ai-visibility' ),
 			'opportunities' => __( 'Opportunities', 'trailseo-ai-visibility' ),
+			'google'        => __( 'Google AI', 'trailseo-ai-visibility' ),
 			'repurpose'     => __( 'Repurpose', 'trailseo-ai-visibility' ),
 			'help'          => __( 'Help', 'trailseo-ai-visibility' ),
 		);
@@ -279,7 +280,7 @@ class AIVD_Workspace {
 	 *
 	 * @param string $message Message.
 	 */
-	private static function flash( $message ) {
+	public static function flash( $message ) {
 		set_transient( 'aivd_local_notice_' . get_current_user_id(), $message, MINUTE_IN_SECONDS );
 	}
 
@@ -330,7 +331,7 @@ class AIVD_Workspace {
 
 		self::render_flash();
 
-		if ( ! AIVD_Install::ensure() && 'help' !== $tab && 'repurpose' !== $tab ) {
+		if ( ! AIVD_Install::ensure() && ! in_array( $tab, array( 'google', 'repurpose', 'help' ), true ) ) {
 			echo '<div class="aivd-state aivd-state--error" role="alert"><p>' . esc_html( self::no_tables() ) . '</p></div></div>';
 			return;
 		}
@@ -339,6 +340,9 @@ class AIVD_Workspace {
 			case 'opportunities':
 				AIVD_Radar::process_pending();
 				self::render_opportunities();
+				break;
+			case 'google':
+				AIVD_Gsc_Screen::render();
 				break;
 			case 'repurpose':
 				self::render_repurpose();
@@ -542,7 +546,7 @@ class AIVD_Workspace {
 	 * @param string $label Label.
 	 * @param string $title Title of the post.
 	 */
-	private static function action_link( $url, $label, $title ) {
+	public static function action_link( $url, $label, $title ) {
 		echo '<a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '<span class="screen-reader-text">: ' . esc_html( $title ) . '</span></a> ';
 	}
 
