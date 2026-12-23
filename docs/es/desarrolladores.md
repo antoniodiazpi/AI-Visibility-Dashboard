@@ -92,6 +92,15 @@ Guardar los ajustes sube `aivd_cache_version` (lista de proyectos) y borra todos
 
 `aivd_radar.sort_key` guarda el orden completo como texto (`99-puntos`, `9-formatos`, fecha, ID), así que los tres primeros resultados salen de un índice. Filtros: `aivd_batch_seconds` (1–20, por defecto 5) y `aivd_integrations`. El complemento de Vuela AI está en `addons/` y se distribuye aparte.
 
+`AIVD_Gsc_File` lee el informe de IA generativa de Search Console (XLSX, ZIP de CSV o CSV), `AIVD_Gsc` cruza las direcciones con las entradas y guarda la opción `aivd_gsc` (sin carga automática), y `AIVD_Gsc_Screen` pinta la pestaña. Las tablas se reconocen por su contenido, no por los nombres, que cambian con el idioma.
+
+```php
+// Otros dominios cuyas direcciones son de esta web: copia de pruebas o dominio por idioma.
+add_filter( 'aivd_gsc_hosts', function () {
+	return array( 'example.com' );
+} );
+```
+
 ## Hooks y constantes
 
 ### Filtros
@@ -186,7 +195,7 @@ Consulta [CONTRIBUTING.md](../../CONTRIBUTING.md): `bin/install-wp-tests.sh` pre
 Los archivos de desarrollo (`docs/`, `tests/`, `bin/`, `.github/`, `.wordpress-org/`, los README y los archivos de Composer y PHPUnit) están marcados como `export-ignore` en `.gitattributes`, así que el zip que GitHub genera para una etiqueta, y `git archive`, solo contienen el plugin:
 
 ```bash
-git archive --format=zip --prefix=trailseo-ai-visibility/ -o trailseo-ai-visibility-2.0.0.zip v2.0.0
+git archive --format=zip --prefix=trailseo-ai-visibility/ -o trailseo-ai-visibility-2.1.0.zip v2.1.0
 ```
 
 Antes de etiquetar: sube `Version` en la cabecera del plugin, `AIVD_VERSION` y `Stable tag` en `readme.txt`, añade la entrada al registro de cambios y el aviso de actualización, regenera las traducciones y pasa Plugin Check al zip.

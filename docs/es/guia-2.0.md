@@ -25,7 +25,21 @@ En Ajustes → General eliges qué tipos de contenido se analizan y si se muestr
 
 ## El panel
 
-**TrailSEO AI** tiene su propia entrada en el menú lateral, con Resumen, Oportunidades, Reutilizar, Ayuda y Ajustes. En Resumen y en Ayuda hay enlaces a TrailSEO, a Mencoro y a la guía para hacer vídeos con Vuela AI. No cargan nada ni llevan códigos de seguimiento.
+**TrailSEO AI** tiene su propia entrada en el menú lateral, con Resumen, Oportunidades, IA de Google, Reutilizar, Ayuda y Ajustes. En Resumen y en Ayuda hay enlaces a TrailSEO, a Mencoro y a la guía para hacer vídeos con Vuela AI. No cargan nada ni llevan códigos de seguimiento.
+
+## Visible en la IA de Google, sin clics (desde la 2.1.0)
+
+La pestaña **IA de Google** dice qué páginas enseña Google en los resúmenes de IA y en el Modo IA sin que nadie las abra, y qué añadir a cada una.
+
+1. En Search Console, abre el informe de IA generativa y elige los últimos 3 meses.
+2. Pulsa **Exportar** y descárgalo en Excel o CSV.
+3. Súbelo en **TrailSEO AI → IA de Google**. Solo pueden hacerlo los administradores.
+
+- La lista va de más a menos impresiones. Las direcciones de un mismo contenido con distintos parámetros se suman.
+- La sugerencia sale de reglas fijas: **plantilla** si hay tres pasos numerados o más, **calculadora** si el texto da porcentajes o importes, y **ejemplo propio** en los demás casos. Si además hay tres apartados o pasos y ningún vídeo, propone preparar un guion.
+- Por debajo de 300 impresiones avisa de que hay pocos datos. Con 300 impresiones y ningún clic, el porcentaje real de clics aún podría llegar al 1 %.
+- El archivo no se conserva y no se conecta con Google. Cada importación sustituye a la anterior, y puedes borrar los datos.
+- Las tres prioridades de la semana no cambian: no usan estas cifras.
 
 ## Del guion al vídeo
 
@@ -48,6 +62,8 @@ Debajo de los guiones de vídeo tienes el siguiente paso: completar los huecos, 
 
 | Qué pasa | Qué hacer |
 |---|---|
+| El archivo de Search Console es «de otro informe» | Exporta el de IA generativa, sin comparar periodos. El de resultados de búsqueda no sirve. |
+| «El archivo es de…» otra web | Es de otro dominio. En una copia de pruebas, acepta el público con el filtro `aivd_gsc_hosts`. |
 | El análisis se para | Pulsa **Continuar**. Avanza solo mientras la pantalla está abierta y sigue donde se quedó. |
 | «Ya se está analizando un lote» | Hay otra pestaña o persona analizando. Espera un minuto como mucho. |
 | «No verificable» | Esa parte sale de un shortcode o de un bloque dinámico. El plugin no los ejecuta. |

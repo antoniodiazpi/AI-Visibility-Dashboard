@@ -20,6 +20,7 @@ class Test_AIVD_Uninstall extends AIVD_Test_Case {
 		$this->mock_project();
 		AIVD_Data::state( 28 );
 		AIVD_Lock::acquire( 'leftover', 600 );
+		update_option( AIVD_Gsc::OPTION, array( 'pages' => array() ), false );
 		set_transient( 'aivd_projects_x', array( 'cached' ), 600 );
 		wp_schedule_single_event( time() + 60, AIVD_Data::CRON_HOOK, array( 7 ) );
 	}

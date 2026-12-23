@@ -3,7 +3,7 @@
  * Plugin Name:       TrailSEO AI Visibility
  * Plugin URI:        https://github.com/antoniodiazpi/ai-visibility-dashboard
  * Description:       See which three posts to review this week, why, and what to do with them, without an account. Connect Mencoro to also follow how ChatGPT, Claude, Perplexity and Google AI talk about your brand.
- * Version:           2.0.0
+ * Version:           2.1.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            TrailSEO
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AIVD_VERSION', '2.0.0' );
+define( 'AIVD_VERSION', '2.1.0' );
 define( 'AIVD_FILE', __FILE__ );
 define( 'AIVD_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AIVD_URL', plugin_dir_url( __FILE__ ) );
@@ -39,6 +39,9 @@ require_once AIVD_DIR . 'includes/class-aivd-links.php';
 require_once AIVD_DIR . 'includes/class-aivd-help.php';
 require_once AIVD_DIR . 'includes/class-aivd-workspace.php';
 require_once AIVD_DIR . 'includes/class-aivd-editor.php';
+require_once AIVD_DIR . 'includes/class-aivd-gsc-file.php';
+require_once AIVD_DIR . 'includes/class-aivd-gsc.php';
+require_once AIVD_DIR . 'includes/class-aivd-gsc-screen.php';
 
 // WordPress loads the translations itself, just in time: first the language packs
 // of translate.wordpress.org and, if there is none, the ones in this folder. Since
@@ -54,6 +57,7 @@ AIVD_Install::init();
 AIVD_Radar::init();
 AIVD_Workspace::init();
 AIVD_Editor::init();
+AIVD_Gsc_Screen::init();
 
 /**
  * Adds a "Settings" link next to the plugin on the Plugins screen.

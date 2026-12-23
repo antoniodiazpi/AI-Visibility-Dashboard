@@ -13,6 +13,7 @@
 - **Up to three posts to review each week**, with a specific reason and actions: edit, prepare a script, snooze for 7 days or mark as reviewed.
 - **Editorial review** in the lists and in both editors, with the evidence for each check. Shortcodes and dynamic blocks are never run.
 - **Repurpose** a post as a vertical video, explainer video, carousel, newsletter or social post, to edit, copy or download as TXT.
+- **See which pages Google's AI shows without clicks**, from the report you export from Search Console, and what to add to each one.
 
 Everything runs on your own server: nothing is sent, and no article is changed. It is in its own panel, **TrailSEO AI** in the WordPress menu, and in the Dashboard widget. These are observations about how the content is built, not a visibility score.
 

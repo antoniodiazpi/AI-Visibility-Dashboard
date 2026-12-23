@@ -20,6 +20,7 @@ class AIVD_Help {
 			__( 'How to start', 'trailseo-ai-visibility' ) => array(
 				__( 'In Overview, an administrator clicks “Analyse my content”. The first results appear with the first batch, of up to 25 posts, and the rest advance while the screen is open. You can cancel and continue later.', 'trailseo-ai-visibility' ),
 				__( 'Review up to three posts. For each one you see why it is there, and you can edit it, prepare a script, snooze it for 7 days or mark it as reviewed.', 'trailseo-ai-visibility' ),
+				__( 'In Google AI, an administrator uploads the file of the Generative AI report of Search Console to see which pages are shown without clicks and what to add to them.', 'trailseo-ai-visibility' ),
 				__( 'In Repurpose, choose a post and a format, edit the text and copy or download it. The plugin never publishes or changes your articles.', 'trailseo-ai-visibility' ),
 			),
 			__( 'How to read the signals', 'trailseo-ai-visibility' ) => array(
@@ -34,15 +35,17 @@ class AIVD_Help {
 				__( 'Traffic, sales and citations are not used. The three posts of the week show different reasons when they can.', 'trailseo-ai-visibility' ),
 				__( 'What you snooze or mark as reviewed only affects you. It comes back if the content changes or a new signal appears.', 'trailseo-ai-visibility' ),
 			),
-			__( 'Four different things', 'trailseo-ai-visibility' ) => array(
+			__( 'Five different things', 'trailseo-ai-visibility' ) => array(
 				__( 'Editorial observations: what this plugin sees in your saved content. They need no account.', 'trailseo-ai-visibility' ),
 				__( 'Mentions and citations: what Mencoro finds in the AI answers it monitors, if you connect it. Citations are counted per domain, so they do not tell which of your articles was cited.', 'trailseo-ai-visibility' ),
+				__( 'Impressions and clicks in Google’s AI: what Search Console counts for each page, if you import its file. They do not tell for which questions.', 'trailseo-ai-visibility' ),
 				__( 'Visits from people who come from an AI: this version does not measure them.', 'trailseo-ai-visibility' ),
 				__( 'Requests from AI bots: this version does not measure them.', 'trailseo-ai-visibility' ),
 			),
 			__( 'What data is processed', 'trailseo-ai-visibility' ) => array(
 				__( 'The analysis and the scripts are made on your own server. Your texts are not sent to anyone, not even to Mencoro.', 'trailseo-ai-visibility' ),
 				__( 'For each post the plugin stores the result of the checks, short evidence and a fingerprint of the content, never a copy of the article. It also stores your decisions.', 'trailseo-ai-visibility' ),
+				__( 'From the Search Console file it stores the addresses, their clicks and impressions, the dates and the filters. The file is not kept and Google is never contacted.', 'trailseo-ai-visibility' ),
 				__( 'Drafts, private content and content with a password are not analysed. If something stops being public, its result is deleted.', 'trailseo-ai-visibility' ),
 				__( 'Deactivating the plugin keeps the data; deleting it removes all of it.', 'trailseo-ai-visibility' ),
 			),
