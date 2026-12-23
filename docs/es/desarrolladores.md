@@ -184,7 +184,7 @@ wp i18n make-php languages
 
 Sube los archivos `.po`, `.mo` y `.l10n.php`. El español de España tutea, como la traducción oficial de WordPress (es_ES).
 
-El plugin no llama a `load_plugin_textdomain()`. WordPress carga sobre la marcha los paquetes de translate.wordpress.org y, si no hay, el es_ES incluido en `languages/`.
+El plugin no llama a `load_plugin_textdomain()`. WordPress carga sobre la marcha los paquetes de translate.wordpress.org y, si no hay, el es_ES incluido en `languages/`. En español, `AIVD_I18n` carga además el incluido detrás del paquete, para que un paquete de una versión anterior no deje textos en inglés.
 
 ## Tests
 
@@ -195,7 +195,7 @@ Consulta [CONTRIBUTING.md](../../CONTRIBUTING.md): `bin/install-wp-tests.sh` pre
 Los archivos de desarrollo (`docs/`, `tests/`, `bin/`, `.github/`, `.wordpress-org/`, los README y los archivos de Composer y PHPUnit) están marcados como `export-ignore` en `.gitattributes`, así que el zip que GitHub genera para una etiqueta, y `git archive`, solo contienen el plugin:
 
 ```bash
-git archive --format=zip --prefix=trailseo-ai-visibility/ -o trailseo-ai-visibility-2.1.0.zip v2.1.0
+git archive --format=zip --prefix=trailseo-ai-visibility/ -o trailseo-ai-visibility-2.1.1.zip v2.1.1
 ```
 
 Antes de etiquetar: sube `Version` en la cabecera del plugin, `AIVD_VERSION` y `Stable tag` en `readme.txt`, añade la entrada al registro de cambios y el aviso de actualización, regenera las traducciones y pasa Plugin Check al zip.

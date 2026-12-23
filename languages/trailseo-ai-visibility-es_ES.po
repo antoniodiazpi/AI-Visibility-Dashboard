@@ -6,10 +6,10 @@ msgstr ""
 "Language-Team: Spanish (Spain)\n"
 "Last-Translator: TrailSEO\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-23T07:18:19+00:00\n"
+"PO-Revision-Date: 2026-12-23T11:06:27+00:00\n"
 "POT-Creation-Date: 2026-11-11T17:23:53+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Project-Id-Version: TrailSEO AI Visibility 2.1.0\n"
+"Project-Id-Version: TrailSEO AI Visibility 2.1.1\n"
 "Report-Msgid-Bugs-To: https://github.com/antoniodiazpi/ai-visibility-dashboard/issues\n"
 "X-Domain: trailseo-ai-visibility\n"
 "X-Generator: WP-CLI 2.12.0\n"
@@ -1536,7 +1536,7 @@ msgstr "Reintentar"
 #: includes/class-aivd-widget.php:695
 #: includes/class-aivd-workspace.php:58
 #: includes/class-aivd-workspace.php:328
-#: trailseo-ai-visibility.php:72
+#: trailseo-ai-visibility.php:67
 msgid "Settings"
 msgstr "Ajustes"
 
