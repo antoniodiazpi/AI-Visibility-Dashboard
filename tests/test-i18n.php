@@ -79,6 +79,7 @@ class Test_AIVD_I18n extends AIVD_Test_Case {
 		// phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment -- Checks the translation itself.
 		$this->assertSame( 'Últimos datos disponibles, de hace %s.', __( 'Last data available, from %s ago.', 'trailseo-ai-visibility' ) );
 		unload_textdomain( 'trailseo-ai-visibility' );
+		unset( $GLOBALS['l10n_unloaded']['trailseo-ai-visibility'] );
 	}
 
 	/**
@@ -110,10 +111,11 @@ class Test_AIVD_I18n extends AIVD_Test_Case {
 
 		$GLOBALS['wp_textdomain_registry'] = new WP_Textdomain_Registry(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Forgets the paths found before.
 		$GLOBALS['wp_textdomain_registry']->set_custom_path( 'trailseo-ai-visibility', AIVD_DIR . 'languages' );
-		unload_textdomain( 'trailseo-ai-visibility', true );
-		unset( $GLOBALS['l10n_unloaded']['trailseo-ai-visibility'] ); // Another test may have unloaded it for good.
+		unload_textdomain( 'trailseo-ai-visibility' );
+		unset( $GLOBALS['l10n_unloaded']['trailseo-ai-visibility'] ); // Otherwise WordPress would not load it again.
 		$texts = array( __( 'Settings', 'trailseo-ai-visibility' ), __( 'Opportunities', 'trailseo-ai-visibility' ) );
-		unload_textdomain( 'trailseo-ai-visibility', true );
+		unload_textdomain( 'trailseo-ai-visibility' );
+		unset( $GLOBALS['l10n_unloaded']['trailseo-ai-visibility'] );
 
 		$GLOBALS['wp_textdomain_registry'] = $registry; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Restores it.
 		remove_filter( 'pre_determine_locale', $filter );
