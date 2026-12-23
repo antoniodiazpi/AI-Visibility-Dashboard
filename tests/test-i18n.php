@@ -79,5 +79,60 @@ class Test_AIVD_I18n extends AIVD_Test_Case {
 		// phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment -- Checks the translation itself.
 		$this->assertSame( 'Últimos datos disponibles, de hace %s.', __( 'Last data available, from %s ago.', 'trailseo-ai-visibility' ) );
 		unload_textdomain( 'trailseo-ai-visibility' );
+		unset( $GLOBALS['l10n_unloaded']['trailseo-ai-visibility'] );
+	}
+
+	/**
+	 * Language pack made for an earlier version: it only has "Settings".
+	 *
+	 * @param string $locale Locale.
+	 * @return string Path.
+	 */
+	private function old_pack( $locale ) {
+		$path = WP_LANG_DIR . '/plugins/trailseo-ai-visibility-' . $locale . '.l10n.php';
+		wp_mkdir_p( dirname( $path ) );
+		file_put_contents( $path, "<?php return array( 'messages' => array( 'Settings' => 'Ajustes del paquete' ) );" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Test file.
+		wp_cache_flush();
+		return $path;
+	}
+
+	/**
+	 * Texts in a locale, loaded by WordPress when they are first needed.
+	 *
+	 * @param string $locale Locale.
+	 * @return string[]
+	 */
+	private function texts( $locale ) {
+		$filter = static function () use ( $locale ) {
+			return $locale;
+		};
+		add_filter( 'pre_determine_locale', $filter );
+		$registry = $GLOBALS['wp_textdomain_registry'];
+
+		$GLOBALS['wp_textdomain_registry'] = new WP_Textdomain_Registry(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Forgets the paths found before.
+		$GLOBALS['wp_textdomain_registry']->set_custom_path( 'trailseo-ai-visibility', AIVD_DIR . 'languages' );
+		unload_textdomain( 'trailseo-ai-visibility' );
+		unset( $GLOBALS['l10n_unloaded']['trailseo-ai-visibility'] ); // Otherwise WordPress would not load it again.
+		$texts = array( __( 'Settings', 'trailseo-ai-visibility' ), __( 'Opportunities', 'trailseo-ai-visibility' ) );
+		unload_textdomain( 'trailseo-ai-visibility' );
+		unset( $GLOBALS['l10n_unloaded']['trailseo-ai-visibility'] );
+
+		$GLOBALS['wp_textdomain_registry'] = $registry; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Restores it.
+		remove_filter( 'pre_determine_locale', $filter );
+		return $texts;
+	}
+
+	public function test_bundled_spanish_fills_the_gaps_of_an_old_pack() {
+		$this->assertSame( array( 'Ajustes', 'Oportunidades' ), $this->texts( 'es_ES' ) );
+		$this->assertSame( array( 'Ajustes', 'Oportunidades' ), $this->texts( 'es_MX' ) );
+		$this->assertSame( array( 'Settings', 'Opportunities' ), $this->texts( 'pt_PT' ) );
+
+		$packs = array( $this->old_pack( 'es_ES' ), $this->old_pack( 'pt_PT' ) );
+		$es    = $this->texts( 'es_ES' );
+		$pt    = $this->texts( 'pt_PT' );
+		array_map( 'unlink', $packs );
+		wp_cache_flush();
+		$this->assertSame( array( 'Ajustes del paquete', 'Oportunidades' ), $es );
+		$this->assertSame( array( 'Ajustes del paquete', 'Opportunities' ), $pt );
 	}
 }

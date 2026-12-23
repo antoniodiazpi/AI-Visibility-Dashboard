@@ -184,7 +184,7 @@ wp i18n make-php languages
 
 Commit the `.po`, `.mo` and `.l10n.php` files. Spanish (Spain) uses the informal *tú*, like WordPress core's es_ES.
 
-The plugin does not call `load_plugin_textdomain()`. WordPress loads the language packs of translate.wordpress.org just in time and, if there is none, the es_ES bundled in `languages/`.
+The plugin does not call `load_plugin_textdomain()`. WordPress loads the language packs of translate.wordpress.org just in time and, if there is none, the es_ES bundled in `languages/`. In Spanish, `AIVD_I18n` also loads the bundled one after the pack, so that a pack made for an earlier version leaves no texts in English.
 
 ## Tests
 
@@ -195,7 +195,7 @@ See [CONTRIBUTING.md](../../CONTRIBUTING.md): `bin/install-wp-tests.sh` prepares
 Development files (`docs/`, `tests/`, `bin/`, `.github/`, `.wordpress-org/`, the READMEs, Composer and PHPUnit files) are marked `export-ignore` in `.gitattributes`, so the zip GitHub builds for a tag, and `git archive`, contain only the plugin:
 
 ```bash
-git archive --format=zip --prefix=trailseo-ai-visibility/ -o trailseo-ai-visibility-2.1.0.zip v2.1.0
+git archive --format=zip --prefix=trailseo-ai-visibility/ -o trailseo-ai-visibility-2.1.1.zip v2.1.1
 ```
 
 Before tagging: bump `Version` in the plugin header, `AIVD_VERSION`, `Stable tag` in `readme.txt`, add a changelog entry and an upgrade notice, regenerate the translations, and run Plugin Check on the zip.

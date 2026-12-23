@@ -2,9 +2,9 @@
 Contributors: pindi
 Tags: seo, ai, content audit, geo, editorial
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -134,6 +134,10 @@ Use the `aivd_cache_ttl` filter, in seconds.
 
 == Changelog ==
 
+= 2.1.1 =
+* Fixed: on sites in Spanish, most texts were shown in English when WordPress had a language pack made for an earlier version. The Spanish included in the plugin now fills the gaps.
+* The included Spanish is also used in the other variants of Spanish.
+
 = 2.1.0 =
 * New: Google AI tab. Upload the Generative AI report exported from Search Console (Excel or CSV) and see which pages are shown without clicks, most shown first, with a suggestion for each one.
 * New: warning when there is too little data to draw conclusions.
@@ -171,6 +175,9 @@ Use the `aivd_cache_ttl` filter, in seconds.
 * First release.
 
 == Upgrade Notice ==
+
+= 2.1.1 =
+Fixes the texts shown in English on sites in Spanish.
 
 = 2.1.0 =
 See which pages Google's AI shows without clicks, from a Search Console file, and what to add to each one. Nothing else changes.
