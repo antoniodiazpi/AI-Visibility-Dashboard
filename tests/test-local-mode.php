@@ -318,7 +318,7 @@ class Test_AIVD_Local_Mode extends AIVD_Local_Test_Case {
 		$this->assertSame( array( 'trailseo-ai-visibility' ), array_values( wp_list_pluck( $menu, 2 ) ) );
 		$base = 'admin.php?page=trailseo-ai-visibility&tab=';
 		$this->assertSame(
-			array( 'trailseo-ai-visibility', $base . 'opportunities', $base . 'google', 'repurpose', $base . 'help', 'options-general.php?page=ai-visibility-dashboard' ),
+			array( 'trailseo-ai-visibility', $base . 'opportunities', $base . 'google', $base . 'repurpose', $base . 'help', 'options-general.php?page=ai-visibility-dashboard' ),
 			array_values( wp_list_pluck( $submenu['trailseo-ai-visibility'], 2 ) )
 		);
 		$this->assertContains( 'ai-visibility-dashboard', wp_list_pluck( $submenu['options-general.php'], 2 ) );

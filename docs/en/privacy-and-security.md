@@ -36,6 +36,7 @@ Mencoro's terms and privacy policy: <https://mencoro.com/legal/>.
 | Update lock | `wp_options`, option `aivd_lock_…` | A timestamp that lives while one update runs (2 minutes at most). |
 | Project list, one-time notices | Transients named `aivd_…` | Expire within minutes. |
 | Local analysis | Tables `aivd_radar` and `aivd_decisions` | Per post: results of the checks, short evidence and a fingerprint, never the full text. Per user: what they snoozed or reviewed. Deleted as soon as the content stops being public. |
+| Search Console report, if you import it | `wp_options`, option `aivd_gsc` | Addresses of your site, their clicks and impressions, the dates and the filters. The file is not kept and Google is not contacted. |
 | Local settings and progress | `wp_options`, options `aivd_local`, `aivd_scan`, `aivd_integrations` and `aivd_db_version`, not autoloaded | Kept apart from Mencoro's. |
 | Cache version | `wp_options`, option `aivd_cache_version` | A number bumped when the settings are saved. |
 

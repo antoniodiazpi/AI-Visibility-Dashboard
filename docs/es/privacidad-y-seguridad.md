@@ -34,6 +34,7 @@ Condiciones y política de privacidad de Mencoro: <https://mencoro.com/legal/>.
 | Bloqueo de actualización | `wp_options`, opción `aivd_lock_…` | Una marca de tiempo que dura mientras se hace una actualización (2 minutos como mucho). |
 | Lista de proyectos, avisos puntuales | Transitorios `aivd_…` | Caducan en minutos. |
 | Análisis local | Tablas `aivd_radar` y `aivd_decisions` | Por contenido: resultado de las comprobaciones, evidencias breves y una huella, nunca el texto completo. Por usuario: qué ha aplazado o revisado. Se borra en cuanto el contenido deja de ser público. |
+| Informe de Search Console, si lo importas | `wp_options`, opción `aivd_gsc` | Direcciones de tu web, sus clics e impresiones, las fechas y los filtros. El archivo no se conserva y no se contacta con Google. |
 | Ajustes y progreso locales | `wp_options`, opciones `aivd_local`, `aivd_scan`, `aivd_integrations` y `aivd_db_version`, sin carga automática | Separados de los de Mencoro. |
 | Versión de la caché | `wp_options`, opción `aivd_cache_version` | Un número que sube al guardar los ajustes. |
 

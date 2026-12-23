@@ -92,6 +92,15 @@ Saving the settings bumps `aivd_cache_version` (project list) and deletes every 
 
 `aivd_radar.sort_key` holds the whole order as text (`99-points`, `9-formats`, date, ID), so the first three results come from one index. Filters: `aivd_batch_seconds` (1–20, default 5) and `aivd_integrations`. The Vuela AI add-on lives in `addons/` and ships apart.
 
+`AIVD_Gsc_File` reads the Generative AI report of Search Console (XLSX, zip of CSV files or CSV), `AIVD_Gsc` matches the addresses with the posts and stores the `aivd_gsc` option (not autoloaded), and `AIVD_Gsc_Screen` renders the tab. Tables are recognised by their content, not by their names, which change with the language.
+
+```php
+// Other hosts whose addresses belong to this site: test copy or one domain per language.
+add_filter( 'aivd_gsc_hosts', function () {
+	return array( 'example.com' );
+} );
+```
+
 ## Hooks and constants
 
 ### Filters
@@ -186,7 +195,7 @@ See [CONTRIBUTING.md](../../CONTRIBUTING.md): `bin/install-wp-tests.sh` prepares
 Development files (`docs/`, `tests/`, `bin/`, `.github/`, `.wordpress-org/`, the READMEs, Composer and PHPUnit files) are marked `export-ignore` in `.gitattributes`, so the zip GitHub builds for a tag, and `git archive`, contain only the plugin:
 
 ```bash
-git archive --format=zip --prefix=trailseo-ai-visibility/ -o trailseo-ai-visibility-2.0.0.zip v2.0.0
+git archive --format=zip --prefix=trailseo-ai-visibility/ -o trailseo-ai-visibility-2.1.0.zip v2.1.0
 ```
 
 Before tagging: bump `Version` in the plugin header, `AIVD_VERSION`, `Stable tag` in `readme.txt`, add a changelog entry and an upgrade notice, regenerate the translations, and run Plugin Check on the zip.

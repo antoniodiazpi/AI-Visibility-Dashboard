@@ -340,6 +340,9 @@ form.aivd-actions { margin: 0 0 10px; }
 .aivd-reasons { margin: 0; }
 .aivd-reasons li { margin: 0 0 4px; }
 .aivd-picker li { margin: 0 0 8px; }
+.aivd-status + .aivd-table { margin-top: 14px; }
+.aivd-table + .aivd-actions { margin-top: 10px; }
+.aivd-table th .aivd-muted { font-weight: 400; }
 .aivd-steps { margin: 0 0 14px 18px; }
 .aivd-limits { max-width: 760px; margin: 0 0 0 18px; list-style: disc; }
 .aivd-help { max-width: 760px; font-size: 14px; }
